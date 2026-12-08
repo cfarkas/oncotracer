@@ -1,6 +1,8 @@
 # Model benchmarks
 
-Figure 4 of the OncoTracer study estimates how much DNA each reference cell type contributes to a sample. The blood analysis uses **EB50**, the equal-weight average of a supervised encoder–decoder and a Bayesian read mixture. The brain analysis uses **QP**, a depth-weighted quadratic program that fits nonnegative fractions summing to one. The results below compare estimates with the known proportions in simulated mixtures.
+How accurately can DNA methylation reveal the cell types in a mixed sample? These tests start with known amounts of DNA from different cell types and compare each estimate with the amount used to make the mixture.
+
+For blood, **EB50** averages two estimates, one from a supervised encoder–decoder and one from a Bayesian read mixture. If they estimate 10% and 30% B-cell DNA, EB50 reports 20%. For brain, **QP** (quadratic programming) fits the reference cell types to the methylation measurements. It gives more weight to sites with more reads and constrains the fractions to total 100%. Figure 4 uses these two methods.
 
 ## Selected methods
 
@@ -14,11 +16,13 @@ Figure 4 of the OncoTracer study estimates how much DNA each reference cell type
 
 <!-- END overview -->
 
-A type is present when its true fraction reaches **5%** and is called present when its estimated fraction reaches the same threshold. Macro F1 averages the F1 scores of types with at least one known positive. Mean fraction error is half the sum of the absolute differences between the estimated and true percentages, averaged across mixtures. Lower values mean that less DNA was assigned to the wrong type.
+The presence threshold is **5%** for both the known mixture and the model prediction. In the blood test, five of the 17 candidate types reached that threshold in at least one mixture.
+
+**Precision** asks what fraction of positive calls were correct. **Recall** asks what fraction of known positives the model found. **F1** combines precision and recall. **Macro F1** gives equal weight to each type with a known positive. **Mean error** measures the percentage of DNA assigned to the wrong cell types, averaged over mixtures (pp = percentage points). It is half the sum of the absolute differences between estimated and known percentages.
 
 ## Confusion matrices
 
-Each observation is one cell type in one mixture. Rows give known presence or absence and columns give the model call. Each cell shows the count and its percentage of the row. Choose a method under each dataset to compare it with the Figure 4 selection.
+Read across a row. In the blood EB50 matrix, 1,228 of the 1,412 known type–mixture positives were called present (87.0%). The other 184 were missed. The bottom row shows what happened when the cell type was absent. Select another method under the same dataset to compare its calls.
 
 <!-- BEGIN matrices -->
 

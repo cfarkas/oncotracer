@@ -16,17 +16,15 @@ This needs Git, Python 3.10–3.13 and Docker Engine. The `main` branch can chan
 record the source commit for reproducibility. Keep the Python environment after
 installation. No separate Conda installation is needed for this Docker route.
 
-The sections below cover alternative backends and administration. For code
-changes, use [editable development installation](#editable-development-installation).
+The sections below cover other installation methods and shared computing environments.
 
 ## Choose the installation route
 
 | Goal | Use |
 | --- | --- |
-| First CNA analysis | [Standard installation](installation.md), then the Conda section below. |
-| CNA and small variants | The pip application plus [managed variant tools](variants_reference.md#conda-and-docker), or the [current source Docker image](containers.md#fastq-to-cna-and-variants). |
+| First CNA analysis | [Install the release with Docker](installation.md). |
+| CNA and small variants | The pip application plus [managed variant tools](variants_reference.md#conda-and-docker), or the [release Docker image](containers.md#fastq-to-cna-and-variants). |
 | HPC CNA analysis | The Singularity/Apptainer section below. |
-| Develop the launcher | The Poetry section below. |
 | Move a project to a remote server | [Headless setup and SSH](headless.md). |
 
 Choose one backend per run. Conda and Poetry install both the core CNA tools and
@@ -59,8 +57,7 @@ does not describe this engine. The [BWA manual](https://bio-bwa.sourceforge.net/
 describes its separate indexing algorithms. Prebuilt indexes avoid construction,
 but must still fit in memory during alignment. Swap is not a substitute for RAM.
 
-Start with at least 60 GiB free for tools, reference assets and a small run;
-add space for your FASTQs, BAMs and temporary copies. Large runs need much more.
+Allow at least 120 GiB for the full Docker setup, plus space for reads and results. See the [installation requirements](installation.md#requirements).
 
 The first analysis can take substantially longer because the reference, indexes, packages, and container layers are prepared. If `lpwgs_root/references/samurai_hg38` already exists, OncoTracer treats it as an external, read-only shared reference: every pinned file, index manifest, physical reader lock, and tool identity must validate, and OncoTracer will stop instead of repairing it in place. A plain existing FASTA/index directory is not auto-adopted. When that path is absent, FASTA/index, ichorCNA, and qDNAseq assets go to OncoTracer-owned, content-addressed caches below `lpwgs_root/.oncotracer/reference-cache/`. Later analyses reuse those validated assets even when they use a fresh result directory. Conda channel URLs are retained as informational provenance, but portability validity is based on stable package metadata and the exact indexing-executable SHA-256.
 
@@ -73,23 +70,11 @@ falls back to its standard resumable downloader. On other backends, it uses
 
 ## Standalone executable
 
-The [developer guide](developer_guide.md#build-the-deterministic-copied-executable)
-explains how to build a standalone command from an exact source commit.
+The standalone executable bundles the OncoTracer application. Keep it in the location from which you installed it.
 
-The copied executable is a deterministic Python zipapp containing the versioned OncoTracer source payload. It does not require a Git clone after installation.
+Normal commands that need bundled scripts verify and reuse a content-addressed cache at `$XDG_CACHE_HOME/oncotracer/<version>/<executable-sha256>/payload` (or `$HOME/.cache` when `XDG_CACHE_HOME` is unset). Each executable digest is isolated, and the exact payload inventory is checked before reuse. `--dry-run` instead uses an automatically removed temporary payload: it does not populate the persistent cache, save installation state, create results or environments, or pull an image/SIF.
 
-Normal commands that need bundled scripts verify and reuse a content-addressed cache at `$XDG_CACHE_HOME/oncotracer/2.3.0/<executable-sha256>/payload` (or `$HOME/.cache` when `XDG_CACHE_HOME` is unset). Each executable digest is isolated, and the exact payload inventory is checked before reuse. `--dry-run` instead uses an automatically removed temporary payload: it does not populate the persistent cache, save installation state, create results or environments, or pull an image/SIF.
-
-Keep these release files together for audit:
-
-```text
-oncotracer
-SHA256SUMS
-release-provenance.json
-oncotracer-v2.3.0-parity-audit.tar.gz
-```
-
-`release-provenance.json` records the exact release commit, deterministic source archive SHA-256, executable SHA-256, stable container digest, and the successful QuickStart workflow and artifact identities. The values emitted by `oncotracer provenance --json` must agree with that record.
+Keep the executable, `SHA256SUMS` and `release-provenance.json` from the [release you installed](https://github.com/cfarkas/oncotracer/releases). The provenance file lists its commit and container digest.
 
 ## Command available from any directory
 
@@ -121,6 +106,8 @@ records identify the previous command files and paths needed for recovery.
 
 ## Prepare exactly one backend
 
+Installer options are backend-specific. Use `--prefix` for a Conda installation, `--image` for a container image, or `--sif` for an Apptainer or Singularity image file.
+
 The installation choice is saved under the user's OncoTracer configuration directory. You may still override it per run with `--backend`.
 
 ### Conda
@@ -145,7 +132,7 @@ Separating the environments avoids incompatible R and compiled-library constrain
 
 ```bash
 oncotracer install --conda \
-  --prefix /srv/oncotracer/2.3.0/envs
+  --prefix /srv/oncotracer/6.3.1/envs
 
 oncotracer doctor --backend conda
 ```
@@ -182,13 +169,6 @@ active processes. Unrelated siblings under an owned prefix parent are preserved.
 
 ### Docker
 
-For an application-only update with unchanged scientific environment definitions,
-`Dockerfile.update` can reuse a verified image by immutable image ID/digest. It
-checks every environment definition against the base before updating the
-controller, bundled workflows, and executable. Supply the exact source commit
-and archive SHA-256 as build arguments. Use the full `Dockerfile` when scientific
-environment definitions change.
-
 Install Docker Engine and ensure the current user can access the daemon:
 
 ```bash
@@ -197,7 +177,7 @@ oncotracer install --docker
 oncotracer doctor --backend docker
 ```
 
-The default installer pulls `carlosfarkas/oncotracer:6.3.1`, validates its tools and saves the image reference. The older `ghcr.io/cfarkas/oncotracer:2.1.0` remains available for earlier CNA workflows. It does not install Docker, alter daemon settings, or request administrator privileges silently.
+The default installer pulls `carlosfarkas/oncotracer:6.3.1`, validates its tools and saves the image reference. It does not install Docker, alter daemon settings, or request administrator privileges silently.
 
 Run an analysis with:
 
@@ -208,12 +188,7 @@ oncotracer run --backend docker \
 
 All paths in the YAML should be absolute. OncoTracer derives the required project mounts from the configuration.
 
-To build locally instead, use the
-[current source image build](containers.md#fastq-to-cna-and-variants), then
-install that local image with `--no-pull`.
-
-Choose the current image explicitly when installing. Later doctor and run commands
-use the saved image selection:
+To choose a specific image, pass its tag or digest to the installer. The later commands reuse the saved image:
 
 ```bash
 oncotracer install --docker --image carlosfarkas/oncotracer:6.3.1
@@ -241,7 +216,7 @@ Choose a shared SIF path when needed:
 
 ```bash
 oncotracer install --singularity \
-  --sif /srv/oncotracer/images/oncotracer-2.3.0.sif
+  --sif /srv/oncotracer/images/oncotracer-6.3.1.sif
 
 oncotracer run --backend singularity \
   --config /absolute/path/project/config/illumina.auto.yml
@@ -279,56 +254,6 @@ OncoTracer writes a durable `rolled_back` journal, seals the exact rollback
 inventory, and retains both records. A later invocation can resume between any
 of those steps without overwriting earlier evidence.
 
-## Development installations
-
-### Editable development installation
-
-Use an editable checkout when changing OncoTracer's code:
-
-```bash
-git clone --branch main https://github.com/cfarkas/oncotracer.git oncotracer-src
-python3 -m venv oncotracer-env
-oncotracer-env/bin/python -m pip install -e ./oncotracer-src
-source oncotracer-env/bin/activate
-```
-
-Keep both `oncotracer-src` and `oncotracer-env`. Changes in the checkout are used
-by the installed command. Install the scientific tools with
-`oncotracer install --conda` before running an analysis.
-
-### Poetry
-
-Poetry 2.0 or newer is required. Poetry is a source-development route, not the normal binary installation. Clone the repository only for development.
-
-```bash
-git clone https://github.com/cfarkas/oncotracer.git
-cd oncotracer
-./oncotracer install --poetry \
-  --prefix /path/to/my/oncotracer-v2-dev-envs
-
-/path/to/my/oncotracer-v2-dev-envs-poetry/poetry-runtime/bin/oncotracer --version
-/path/to/my/oncotracer-v2-dev-envs-poetry/poetry-runtime/bin/oncotracer doctor \
-  --backend poetry
-```
-
-`./oncotracer install --poetry` installs the locked Python launcher into the
-explicit, OncoTracer-owned `poetry-runtime` child and creates the same five
-core Conda environments plus the verified variant environment. It does not select or modify Poetry's global
-environment, another checkout's virtual environment, or an existing unowned
-prefix. OncoTracer first builds a wheel from an exact clean checkout in an
-isolated transaction tree, then invokes only the final virtual environment's
-Python and pip to install that wheel with dependencies and indexes disabled.
-Poetry's configuration, data, build environment, and caches remain inside the
-transaction; the checkout, ambient interpreter, global site-packages, and
-checkout-local `.venv` are unchanged.
-Poetry alone does not provide R, BWA, samtools, Picard, HMMcopy, ichorCNA, or
-GISTIC2.
-
-Installer options are backend-specific. `--prefix` is accepted only for Conda
-and Poetry, while `--image` and `--sif` apply only to the relevant container
-backend. OncoTracer rejects irrelevant combinations instead of silently
-ignoring a path or force request.
-
 ## Verify provenance and health
 
 Run these checks after installation or an ownership-verified replacement.
@@ -351,10 +276,3 @@ Before a large analysis:
 3. Confirm that `.oncotracer-native/trace.tsv` is present.
 4. Place the project and reference cache on storage visible to the backend.
 5. Keep the installation and release provenance files with the study record.
-
-<a id="podman-300-candidate"></a>
-
-## Container support in 4.1
-
-Use Docker for container installations. Podman support was removed in 4.1;
-native installations remain available through Conda, Poetry or existing tools.

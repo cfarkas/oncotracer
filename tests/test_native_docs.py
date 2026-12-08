@@ -264,7 +264,7 @@ class NativeDocumentationTests(unittest.TestCase):
             self.assertNotIn("git clone", text)
             self.assertNotIn("improve/beginner-setup-methylation", text)
             self.assertNotIn("not in the v2.0.0 release executable", text)
-        advanced = (ROOT / "docs/installation_details.md").read_text(encoding="utf-8")
+        advanced = (ROOT / "docs/developer_guide.md").read_text(encoding="utf-8")
         self.assertIn("git clone --branch main https://github.com/cfarkas/oncotracer.git oncotracer-src", advanced)
         self.assertIn("pip install -e ./oncotracer-src", advanced)
 
@@ -549,7 +549,7 @@ class NativeDocumentationTests(unittest.TestCase):
             "## What is optional?",
             "## Can I restart a run?",
             "## How do I check what ran?",
-            "architecture_details.md",
+            "running.md#resume-behavior",
             "installation.md",
             "outputs.md",
         ):
@@ -574,10 +574,9 @@ class NativeDocumentationTests(unittest.TestCase):
             self.assertIn(f'<a id="{anchor}"></a>', text)
 
         nav = yaml.safe_load((ROOT / "mkdocs.yml").read_text(encoding="utf-8"))["nav"]
-        getting_started = next(
-            item["Getting Started"] for item in nav if "Getting Started" in item
-        )
-        self.assertIn({"How OncoTracer Works": "native_architecture.md"}, getting_started)
+        reference = next(item["Reference"] for item in nav if "Reference" in item)
+        analyses = next(item["Analyses"] for item in reference if "Analyses" in item)
+        self.assertIn({"How OncoTracer works": "native_architecture.md"}, analyses)
         advanced = (ROOT / "docs/architecture_details.md").read_text(encoding="utf-8")
         self.assertIn("native_architecture.md", advanced)
 
@@ -623,17 +622,26 @@ class NativeDocumentationTests(unittest.TestCase):
         self.assertNotIn("event recall and precision of at least", text)
         self.assertNotIn("refined-bin Pearson correlation", text)
 
-    def test_mkdocs_contains_assurance_pages(self) -> None:
-        text = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
-        for page in (
-            "native_architecture.md",
-            "architecture_details.md",
-            "parity_release.md",
-            "installation_details.md",
-        ):
-            self.assertIn(page, text)
-        self.assertNotIn("legacy_v1.md", text)
-        self.assertNotIn("migration_v1_to_v2.md", text)
+    def test_user_manual_publishes_benchmarks_and_excludes_internal_records(self) -> None:
+        config = yaml.safe_load((ROOT / "mkdocs.yml").read_text())
+        self.assertIn({"Model benchmarks": [
+            {"Cell fractions and confusion matrices": "benchmarks/models/index.md"},
+            {"Clinical-group predictions": "benchmarks/models/clinical.md"},
+        ]}, config["nav"])
+
+        excluded = set(config["exclude_docs"].splitlines())
+        nav = yaml.safe_dump(config["nav"])
+        for page in ("architecture_details.md", "developer_guide.md", "parity_release.md",
+                     "poetry.md", "repository_guide.md"):
+            with self.subTest(page=page):
+                self.assertTrue((ROOT / "docs" / page).is_file())
+                self.assertIn("/" + page, excluded)
+                self.assertNotIn(page, nav)
+        self.assertIn("/releases/", excluded)
+        self.assertIn("/benchmarks/2026-*.md", excluded)
+        landing = (ROOT / "docs/index.md").read_text()
+        self.assertIn("(benchmarks/models/index.md)", landing)
+        self.assertIn("(benchmarks/models/clinical.md)", landing)
 
     def test_standalone_payload_cache_contract_is_documented(self) -> None:
         architecture = (ROOT / "docs/architecture_details.md").read_text(
@@ -642,7 +650,7 @@ class NativeDocumentationTests(unittest.TestCase):
         installation = (ROOT / "docs/installation_details.md").read_text(encoding="utf-8")
         troubleshooting = (ROOT / "docs/troubleshooting.md").read_text(encoding="utf-8")
 
-        cache_layout = "$XDG_CACHE_HOME/oncotracer/2.3.0/<executable-sha256>/payload"
+        cache_layout = "$XDG_CACHE_HOME/oncotracer/<version>/<executable-sha256>/payload"
         self.assertIn(cache_layout, architecture)
         self.assertIn(cache_layout, installation)
         for required in (

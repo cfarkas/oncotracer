@@ -1,66 +1,30 @@
-# OncoTracer
+# OncoTracer user guide
 
-Analyze Illumina and Oxford Nanopore (ONT) reads for copy-number changes,
-optional small variants, and ONT methylation research classifications.
-Choose samples and settings in your browser, then follow the run to its results.
-For research use.
+OncoTracer uses low-pass whole-genome sequencing to find stretches of DNA that have gained or lost copies. It accepts Illumina or Oxford Nanopore reads. You can also call small variants and, with suitable Nanopore data, classify samples by DNA methylation. The software is for research use.
 
-## Quick start
+**Study results** · [Model benchmarks and confusion matrices](benchmarks/models/index.md) · [Leukemia and control predictions](benchmarks/models/clinical.md)
 
-Follow [your first run](first_run.md) for the recommended browser setup and a clear list of required inputs. For scripted runs, create [a sample table](launch.md),
-then run:
+## Run your first sample
+
+[Install OncoTracer](installation.md), then start the setup in a terminal:
 
 ```bash
-oncotracer launch --samples samples.csv --project my-run --specimen fresh
+oncotracer --interactive --backend docker
 ```
 
-Docker supplies the scientific tools. Launch prepares references and saves the
-complete configuration. Use `--dry-run` to inspect inputs and resources first.
-For a browser, run `oncotracer --interactive --backend docker`:
+Open the address printed in the terminal. Choose your sequencing platform, select the files and assign a sample name. Choose a project folder, click **Save configuration and check**, then **Run analysis**. When the run finishes, open `results/index.html` in that folder. [Step-by-step instructions](first_run.md)
 
-1. Review the dependency check and approve any needed installation.
-2. Choose **Illumina or ONT**, then **Fresh or FFPE**.
-3. Select your inputs, assign samples to Cancer or Normal, and choose a project folder.
-4. Click **Save configuration and check**, review the checks, then **Run analysis**.
+## Choose your input
 
-Opening setup does not start an analysis. Keep the launching terminal open while
-using the browser, and use the complete URL it prints if the browser does not open.
-
-## Watch a walkthrough
-
-| Tutorial | What you will do |
+| What you have | What you can do |
 | --- | --- |
-| [QuickStart 1 — Illumina and ONT](quick_start.md) | Download a small public example and follow the video for either platform. |
-| [QuickStart 2 — HCC1143](public_cohort.md) | Follow a video to set up three paired-end tumor libraries together. |
-| [QuickStarts from the terminal](quickstart_terminal.md) | Run the same public examples from scripted commands. |
+| Illumina FASTQ files containing sequencing reads | Measure copy number and call small variants. For paired-end reads, provide both files for each sample. [Illumina inputs](inputs.md#illumina-input) |
+| Oxford Nanopore FASTQ files | Measure copy number and call small variants. Keep reads from each sample together. [Nanopore inputs](configuration/ont.md) |
+| Nanopore reads with matching raw signal (POD5) or an alignment file (BAM) containing modified-base calls | Classify blood or bone marrow samples with MARLIN, or central nervous system samples with Sturgeon. [Methylation analysis](configuration/methylation.md) |
 
-The videos use synthetic inventories and simulated checks; older recordings
-predate the new dependency check and per-sample methylation controls. Each tutorial supplies real public downloads for your own analysis.
+To try the program before using your samples, follow the [public read tutorial](quick_start.md). To run a cohort from the command line, [prepare a sample table](launch.md).
 
-## Try the interface before installing
+## Read the results
 
-[![Explore the OncoTracer browser with synthetic samples](assets/setup-demo-preview.png)](assets/setup-demo/index.html)
-
-[Open the interactive demo](assets/setup-demo/index.html). It uses synthetic samples
-and simulated progress; it does not run an analysis. See the [demo guide](browser_demo.md).
-
-## Work with your own data
-
-[Set up your samples](setup.md) or connect through [SSH](headless.md#remote-browser-through-ssh).
-Separate projects can run in separate terminals at the same time, with distinct
-output directories and CPU/memory budgets. Each browser session gets its own URL.
-
-Use **Stop analysis** to stop a browser-started run. Closing the browser or setup
-terminal leaves that analysis running. See [run, stop and resume](running.md) for
-saved projects, valid-output reuse and progress, and [output files](outputs.md) for results.
-
-## Explore further
-
-[Small variants](variants.md) · [ANNOVAR annotation](annovar.md) ·
-[ONT methylation](configuration/methylation.md) · [LLM-assisted reports](llm_reports.md) ·
-[Manuscript figures](paper_report.md)
-
-The [full public cohort](full_tutorial.md) provides a larger example.
-[How OncoTracer works](native_architecture.md) explains the analysis;
-[release validation](parity_release.md) records its checks.
-[Uninstall](uninstall.md) separates application, tool and container removal.
+- [Output files](outputs.md) explains the sample status, copy-number plots and result tables.
+- [How OncoTracer works](native_architecture.md) describes the analysis steps. [Cite OncoTracer](citation_research_use.md) lists what to report with a study.

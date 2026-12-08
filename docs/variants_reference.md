@@ -111,17 +111,12 @@ explain these separate choices.
 
 ### Run CNA and variants with Docker
 
-Choose **Docker** under analysis tools in the browser and enter the **Docker image
-tag or digest**. The following retained integration example uses the
-20260921 image with existing resources and the earlier caller set; it does not include Strelka2. For Strelka2 and automatic model preparation use
-`carlosfarkas/oncotracer:2.3.0-rc.1` consistently in setup and run,
-as shown in the [current Docker guide](variants.md#run-cna-and-variants-with-docker).
-The same selection can prefill the form:
+Choose **Docker** and the release image in setup. Use the same image to run the saved configuration. This example selects fresh Illumina reads and the Mutect2 and BCFtools callers. [Docker variant analysis](variants.md#run-cna-and-variants-with-docker)
 
 ```bash
 oncotracer setup --project "$PWD/docker-study" --mode illumina \
   --input-folder /data/illumina --backend docker \
-  --image carlosfarkas/oncotracer:fastq-variants-20260921 \
+  --image carlosfarkas/oncotracer:6.3.1 \
   --variants --variant-specimen-type fresh --variant-callers mutect2,bcftools
 ```
 
@@ -130,7 +125,7 @@ oncotracer setup --project "$PWD/docker-study" --mode illumina \
 ```bash
 oncotracer setup --non-interactive --project "$PWD/docker-study" \
   --mode illumina --analysis cna --backend docker --threads 4 \
-  --image carlosfarkas/oncotracer:fastq-variants-20260921 \
+  --image carlosfarkas/oncotracer:6.3.1 \
   --sample-name TUMOR01 --status tumor \
   --fastq-1 /data/illumina/TUMOR01_R1.fastq.gz \
   --fastq-2 /data/illumina/TUMOR01_R2.fastq.gz \
@@ -139,17 +134,11 @@ oncotracer setup --non-interactive --project "$PWD/docker-study" \
   --variant-ffperase off --variant-varlociraptor off --variant-annovar auto
 oncotracer check --config "$PWD/docker-study/config/run.yml"
 oncotracer run --backend docker \
-  --image carlosfarkas/oncotracer:fastq-variants-20260921 \
+  --image carlosfarkas/oncotracer:6.3.1 \
   --config "$PWD/docker-study/config/run.yml"
 ```
 
-Synthetic hg38 FASTQ integration checks recovered both inserted SNVs with each
-Illumina caller (BCFtools, FreeBayes, Mutect2) and native ONT ClairS-TO. CNA,
-Varlociraptor and existing ANNOVAR annotation completed. The low-depth FFPE case
-correctly retained results with partial-failure status when FFPERASE was not
-assessable. These are software integration checks; they do not establish clinical
-accuracy. Clair3 is bundled and startup-tested; inference requires a model matching
-the reads. The newer 20260922 image can prepare a selected catalog model on Run.
+For Nanopore reads, select a Clair3 model that matches the basecalling profile recorded in the FASTQ header. [Supported profiles](#automatic-ont-model-preparation)
 
 The project saves `execution_backend: docker` and `docker_image`; **Run analysis**
 and `oncotracer setup --project "$PWD/docker-study" --run` reuse those selections.

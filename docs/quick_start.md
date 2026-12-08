@@ -4,13 +4,10 @@
 
 <p class="quickstart-source-link"><strong><a href="https://cfarkas.github.io/oncotracer/quick_start/">Open this guide with playable videos</a></strong></p>
 
-Analyze libraries for copy-number changes (CNA). Choose
-Illumina, ONT or both in separate projects. Reads total approximately 225 MB,
+Use public reads to find DNA gains and losses, also called copy-number alterations (CNAs). Choose Illumina or Oxford Nanopore (ONT). To try both, use a separate project for each platform. Reads total approximately 225 MB,
 plus tools, references and results. FASTQs alone cannot assess ONT methylation.
 
-With the [current GitHub source](installation_details.md#install-from-github),
-select `ONT/`: each named folder is one intended library and supplies its sample
-name. This named layout is newer than PyPI 2.1.0.
+For your own Nanopore reads, select the parent folder (here, `ONT/`). Give each library its own folder named for the sample. OncoTracer uses that name in setup.
 
 ```text
 ONT/
@@ -28,15 +25,7 @@ ONT/
     └── bam_pass/       # or modified_bam/
 ```
 
-Methylation automatically links each named library's `pod5_pass`. The browser
-lists its ONCO-style name; drag samples to MARLIN or Sturgeon using clinical
-records. Saved or explicitly selected modified-base BAMs remain valid alternatives.
-
-CNA/variants use only `fastq_pass`. Other folders are optional; methylation needs
-matching `MM`/`ML` modified-base BAMs or POD5 plus compatible Dorado models.
-FASTQs contain no methylation marks. The downloads/videos below use the supported
-legacy `fastq_pass/barcode01` layout; single MinKNOW runs and ligation libraries
-also remain supported. [ONT layout and settings](configuration/ont.md).
+Use `fastq_pass` for copy number and variants. Methylation also needs matching raw signal (POD5) or a BAM containing modified-base calls. The public Nanopore example uses `fastq_pass/barcode01`. [Supported Nanopore layouts](configuration/ont.md)
 
 [Installation](installation.md) · [Terminal commands](quickstart_terminal.md#quickstart-1).
 

@@ -74,8 +74,10 @@ def check_pip_install(relative_path: str) -> None:
     text = read(relative_path)
     require("pip install oncotracer" in text and ("separate PyPI" in text or "separately published PyPI" in text),
             f"{relative_path} must distinguish the release asset from the PyPI version")
-    require("benchmark" in text.lower(),
-            f"{relative_path} must distinguish software release from study benchmark completion")
+    if relative_path == "README.md":
+        require("benchmark" in text.lower(), "the repository landing page must identify the study benchmark")
+    else:
+        require("oncotracer --version" in block, "the installation guide must show how to verify the installed release")
     require("git clone" not in block, f"{relative_path} pip installation must not need a checkout")
     require("sudo" not in block, f"{relative_path} launcher install must not need administrator access")
     require("nextflow" not in block.casefold(), f"{relative_path} install invoked Nextflow")
@@ -185,7 +187,7 @@ def check_automatic_setup_paths() -> None:
 
 
 def check_checkout_is_only_for_installation() -> None:
-    installation = read("docs/installation_details.md")
+    installation = read("docs/developer_guide.md")
     marker = "### Poetry"
     require(marker in installation, "installation guide is missing the Poetry source route")
     poetry_section = installation.split(marker, 1)[1]

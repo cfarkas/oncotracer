@@ -1,34 +1,17 @@
-# Citation and research-use limitations
+# Cite OncoTracer
 
 ## Cite the exact version you used
 
-OncoTracer does not yet have a formal article DOI. The repository's `CITATION.cff` is therefore the authoritative current citation metadata and explicitly marks itself as a placeholder until a formal citation is available.
-
-A current software citation is:
-
-> Farkas, Carlos. (2026). *OncoTracer: reproducible LP-WGS CNA analysis for ONT and Illumina data* (version 2.3.0) [Computer software]. https://github.com/cfarkas/oncotracer
-
-Record the embedded source identity used in your analysis:
+Record the software version and source commit with your results:
 
 ```bash
+oncotracer --version
 oncotracer provenance --json
 ```
 
-Suggested methods text:
+For an analysis run with the release documented here, cite Carlos Farkas, *OncoTracer*, version 6.3.1 (2026), and link to the [software release](https://github.com/cfarkas/oncotracer/releases/tag/v6.3.1). For a different version, cite the release or commit that produced your results.
 
-> Low-pass whole-genome sequencing copy-number analysis was performed with OncoTracer (version/commit: **replace with exact value**) using **Illumina qDNAseq at replace-kb bins** or **ONT ichorCNA at replace-kb bins**, followed by BAM-supported boundary refinement and CNA codification. The run used **replace container digest/runtime**, **replace reference build**, and the archived YAML/samplesheet.
-
-Replace every bold placeholder. Do not cite only `latest`, because that tag can change.
-A dated image is also a tag: record its digest and embedded source commit. Current
-integration builds can retain software version `2.3.0` while containing newer
-code than the stable release; the version alone does not identify that code.
-
-If variants were enabled, also state the caller/version, tumor-only versus
-matched-normal design, preservation, ONT model/preset where applicable, target
-intervals, native filters, extra assessment settings and annotation databases.
-Do not describe default Varlociraptor presence scoring as a somatic classifier.
-
-GitHub can render `CITATION.cff` through its “Cite this repository” interface. If that file and this page differ, report the discrepancy and use the repository metadata from the exact commit analyzed.
+Report the sequencing platform, specimen preservation, reference genome, caller, copy-number bin size and any optional analyses. For variants, state whether you used a matched normal. For methylation, identify the modified-base caller and classifier. Use the recorded tool versions and [run summary](outputs.md).
 
 ## Cite the methods you rely on
 
@@ -51,7 +34,7 @@ and classifier used; see [methylation configuration](configuration/methylation.m
 For Sturgeon, acknowledge the [UMC Utrecht team](https://github.com/UMCUGenetics/sturgeon)
 and cite [Vermeulen, Pagès-Gallego, Kester et al., Nature (2023)](https://doi.org/10.1038/s41586-023-06615-2).
 
-Use the citation/version recorded by the actual run manifest and stage-01 provenance, because tool versions may differ between releases. Cite Nextflow only when reproducing a historical v1.1 analysis; native v2 does not invoke it.
+Cite Nextflow if you ran a workflow that used it. The run manifest and stage logs identify the programs used.
 
 ## Cite public example data separately
 
@@ -78,10 +61,7 @@ and every selected optional environment, including separately installed ONT tool
 For containers, preserve the immutable image digest and provenance emitted from
 inside that exact image, in addition to the host launcher's provenance.
 
-For a stable release, retain its `release-provenance.json`, which binds its source,
-binary, image and complete public-data CNA parity audits. For a source checkout or
-dated integration image, retain that build's own provenance and validation evidence;
-do not attach an older stable release's parity bundle as validation of newer code.
+Keep the release's `release-provenance.json` alongside the saved configuration.
 
 Also preserve:
 
@@ -100,7 +80,7 @@ Also preserve:
 
 ## Research-use scope
 
-OncoTracer is a research workflow for CNA analysis with optional small-variant and methylation branches. It is not a standalone diagnostic system or a medical device. Its output must not be used by itself to diagnose disease, select treatment, establish prognosis, or report a clinical result.
+OncoTracer is a research workflow for CNA analysis with optional small-variant and methylation branches. It is not a standalone diagnostic system or a medical device. Evaluate research findings against pathology and independently validated clinical tests.
 
 Low-pass read-depth CNA analysis can support broad/focal gain and loss detection
 and CNA-burden/aneuploidy research. CNA output alone does not establish SNVs,

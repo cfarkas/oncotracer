@@ -15,9 +15,7 @@ oncotracer run \
 The standard CNA YAML can be executed through Conda, Docker, Singularity/Apptainer, or Poetry. All backends use the same native stage graph.
 The caller stage is direct qDNAseq or direct HMMcopy/ichorCNA, followed by the same downstream refinement and reporting steps.
 
-Optional ONT methylation uses separately installed tools and licensed models.
-Use host, Conda or Poetry for that branch; the published Docker and Singularity
-images do not include it.
+For Nanopore methylation, Docker can prepare the tools and classifier resources. Provide matching signal or modified-base alignments. For manual installations, see [methylation resources](configuration/methylation_reference.md).
 
 For variants from existing alignments, use `oncotracer variants --config FILE`
 with a [BAM manifest](variants_reference.md#call-from-existing-bams-without-rerunning-cna).
@@ -99,9 +97,7 @@ oncotracer run --backend docker \
   --config "$PWD/project/config/illumina.auto.yml"
 ```
 
-The default Docker install above selects the stable CNA image. For a YAML with
-variants enabled, use the [dated variant image and matching run command](containers.md#fastq-to-cna-and-variants).
-A core `doctor` pass does not verify every optional caller/model.
+The release image supports copy-number analysis and small variants. A variant run checks the selected caller and its model before alignment. [Docker options](containers.md#fastq-to-cna-and-variants)
 
 ### Singularity or Apptainer
 

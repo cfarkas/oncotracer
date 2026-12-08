@@ -55,7 +55,9 @@ REQUIRED_TEXT = {
     "docs/index.md": (
         "oncotracer --interactive",
         "native_architecture.md",
-        "parity_release.md",
+        "benchmarks/models/index.md",
+        "first_run.md",
+        "outputs.md",
     ),
     "docs/installation.md": (
         "pip install oncotracer",
@@ -79,7 +81,7 @@ REQUIRED_TEXT = {
         "oncotracer doctor --backend conda",
         "oncotracer doctor --backend docker",
         "oncotracer doctor --backend singularity",
-        "$XDG_CACHE_HOME/oncotracer/2.3.0/<executable-sha256>/payload",
+        "$XDG_CACHE_HOME/oncotracer/<version>/<executable-sha256>/payload",
         "does not populate the persistent cache",
         "never adopts a populated Conda directory",
         "same-directory transaction",
@@ -205,7 +207,7 @@ REQUIRED_TEXT = {
         "optional CNA classifier",
         "FASTQ files alone are not enough",
         "oncotracer provenance --json",
-        "architecture_details.md",
+        "outputs.md",
         "running.md#resume-behavior",
     ),
     "docs/architecture_details.md": (
@@ -233,7 +235,7 @@ REQUIRED_TEXT = {
         "SHA256SUMS",
     ),
     "docs/citation_research_use.md": (
-        "version 2.3.0",
+        "Cite the exact version you used",
         "oncotracer provenance --json",
         "not a standalone diagnostic system",
         "input file checksums and source accessions",
@@ -372,13 +374,14 @@ def check_navigation() -> None:
     text = read("mkdocs.yml")
     for entry in (
         "Home: index.md",
-        "QuickStart 1 — Illumina + ONT: quick_start.md",
-        "QuickStart 2 — HCC1143: public_cohort.md",
-        "Mock cohort — six tumors + four independent normals: six_tumor_four_normal.md",
-        "How OncoTracer Works: native_architecture.md",
-        "Implementation Details: architecture_details.md",
-        "Parity and release gate: parity_release.md",
-        "Advanced Installation: installation_details.md",
+        "Install OncoTracer: installation.md",
+        "Illumina and Nanopore reads: quick_start.md",
+        "Three Illumina libraries (HCC1143): public_cohort.md",
+        "Six tumors and four controls: six_tumor_four_normal.md",
+        "How OncoTracer works: native_architecture.md",
+        "Read the results: outputs.md",
+        "Cell fractions and confusion matrices: benchmarks/models/index.md",
+        "Clinical-group predictions: benchmarks/models/clinical.md",
     ):
         if entry not in text:
             fail(f"mkdocs navigation is missing: {entry}")

@@ -217,7 +217,7 @@ Select **Docker** and this image in browser settings, or prefill them:
 
 ```bash
 oncotracer setup --backend docker \
-  --image carlosfarkas/oncotracer:2.3.0-rc.1 --variants
+  --image carlosfarkas/oncotracer:6.3.1 --variants
 ```
 
 <details markdown="1">
@@ -229,7 +229,7 @@ image runs alignment, CNA and variants; no host Conda environment is needed.
 ```bash
 oncotracer setup --non-interactive --project "$PWD/docker-variant-study" \
   --mode illumina --analysis cna --backend docker --threads 4 \
-  --image carlosfarkas/oncotracer:2.3.0-rc.1 \
+  --image carlosfarkas/oncotracer:6.3.1 \
   --sample-name TUMOR01 --status tumor \
   --fastq-1 /data/illumina/TUMOR01_R1.fastq.gz \
   --fastq-2 /data/illumina/TUMOR01_R2.fastq.gz \
@@ -238,18 +238,13 @@ oncotracer setup --non-interactive --project "$PWD/docker-variant-study" \
   --variant-ffperase off --variant-varlociraptor off --variant-annovar auto
 oncotracer check --config "$PWD/docker-variant-study/config/run.yml"
 oncotracer run --backend docker \
-  --image carlosfarkas/oncotracer:2.3.0-rc.1 \
+  --image carlosfarkas/oncotracer:6.3.1 \
   --config "$PWD/docker-variant-study/config/run.yml"
 ```
 
 </details>
 
-The image supplies native callers and the FFPERASE runtime. The 20260922 image
-also supports verified model preparation on Run. Existing resource folders and
-licensed ANNOVAR resources use host paths; OncoTracer mounts them for analysis.
-**Save and check** checks paths/settings; **Run analysis** checks the image tools
-before alignment. The saved project retains its backend and image. The older
-20260921 image requires preexisting model/source paths.
+The release image includes the callers and the FFPErase runtime. OncoTracer checks the selected tools before alignment and can download a compatible model when the analysis starts. Supply the host paths for licensed ANNOVAR resources. The project records the backend and image used.
 
 ## What filtering is applied?
 

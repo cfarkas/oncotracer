@@ -1,12 +1,10 @@
-# ONT methylation: leukemia or CNS classification
+# Classify Nanopore samples by DNA methylation
 
-Version 6 defaults to **Rockfish**. The simplest route is [one sample table with Docker](../launch.md#ont-with-methylation). Tools and models are prepared automatically; CNS samples require Sturgeon license acknowledgement. The advanced examples below explicitly select **Modkit**.
+Use **MARLIN** for leukemia research in blood or bone marrow and **Sturgeon** for central nervous system tumors. Both compare a sample's methylation pattern with reference profiles. Sturgeon requires license acknowledgement.
 
-Choose **MARLIN** for leukemia or **Sturgeon** for CNS-tumor research.
+The default caller, **Rockfish**, reads raw Nanopore signal. **Modkit** reuses methylation calls recorded in an alignment file. [Run from a sample table](../launch.md#ont-with-methylation) or follow the browser instructions below.
 
-[Install first](../installation.md). See [resources](methylation_reference.md) and [SSH/headless](../headless.md).
-
-Finished an ONT copy-number run? Follow the [post-ONT CpG video guide](../post_ont_cpg.md) to reuse original inputs and assign separate MARLIN/Sturgeon projects.
+For an existing Nanopore project, see [add methylation after a copy-number run](../post_ont_cpg.md).
 
 ## What you need
 

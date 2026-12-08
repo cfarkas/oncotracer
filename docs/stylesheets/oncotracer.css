@@ -3,7 +3,17 @@
 .md-header__title { font-weight: 750; letter-spacing: .01em; }
 .md-main__inner { max-width: 92rem; }
 .md-content { max-width: 60rem; }
-.md-typeset h1 { font-weight: 800; letter-spacing: -.025em; }
+.md-typeset h1 {
+  color: var(--md-default-fg-color);
+  font-weight: 800;
+  letter-spacing: -.025em;
+  margin-bottom: .7em;
+}
+.md-typeset :is(p, li, td) a:not(.headerlink) {
+  text-decoration: underline;
+  text-decoration-thickness: .06em;
+  text-underline-offset: .14em;
+}
 .md-typeset h2 { border-bottom: 1px solid var(--md-default-fg-color--lightest); padding-bottom: .35rem; font-weight: 720; }
 .md-typeset code { border-radius: .25rem; }
 .md-typeset .highlight { border: 1px solid var(--md-default-fg-color--lightest); border-radius: .5rem; }

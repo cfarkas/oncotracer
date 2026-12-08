@@ -49,6 +49,9 @@ Yes. Repeat the same `oncotracer run` command. Completed steps are reused only
 when their recorded inputs, settings, and outputs still pass checks. Incomplete
 steps run again. See [running and resuming](running.md#resume-behavior).
 
+<a id="single-file-executable"></a>
+<a id="installer-ownership-boundary"></a>
+
 ## How do I check what ran?
 
 Start with the [run summary and output files](outputs.md). OncoTracer records
@@ -58,12 +61,3 @@ To show the installed OncoTracer version and source identity:
 ```bash
 oncotracer provenance --json
 ```
-
-<a id="single-file-executable"></a>
-<a id="installer-ownership-boundary"></a>
-
-## For developers
-
-[Implementation details](architecture_details.md) cover software packaging,
-cache verification, and installation safety. [Release validation](parity_release.md)
-describes the automated comparisons. Neither page is needed to start an analysis.

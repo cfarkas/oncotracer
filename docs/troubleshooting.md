@@ -50,16 +50,12 @@ The repaired OncoTracer gives every sample launch and Nextflow readiness check a
 private temporary directory. This applies to Conda and Docker, and to simultaneous
 projects. It does not reduce the selected sample concurrency.
 
-Update OncoTracer from the current GitHub source; for Docker, also select the
-current image shown in [installation](installation.md). Stop the affected project
+Install the [release launcher and Docker image](installation.md). Stop the affected project
 before updating. To recover its work, choose **Continue an existing analysis**,
 load the saved output project, and run again. Completed stages must pass the usual
 input, settings and output checks; failed or incomplete stages are recomputed.
 There is no need to delete valid alignments or reference downloads to fix this
 startup collision. Other Java failures still require their own diagnosis.
-
-The regression check starts simultaneous real Nextflow JVMs and verifies a
-synthetic task from every launch. It runs in the Docker CI tests too.
 
 ## 1. Verify the installed executable and backend
 
@@ -214,8 +210,8 @@ or digest. A bare `install --docker` selects the current default image.
 
 ```bash
 docker info
-oncotracer install --docker --image carlosfarkas/oncotracer:2.3.0-rc.1
-oncotracer doctor --backend docker --image carlosfarkas/oncotracer:2.3.0-rc.1
+oncotracer install --docker --image carlosfarkas/oncotracer:6.3.1
+oncotracer doctor --backend docker --image carlosfarkas/oncotracer:6.3.1
 ```
 
 If an older launcher accepts intermediate outputs but then reports a different
@@ -421,7 +417,7 @@ The override is an advanced integration option. It must name an absent or empty 
 The default cache layout is:
 
 ```text
-${XDG_CACHE_HOME:-$HOME/.cache}/oncotracer/2.3.0/<executable-sha256>/payload
+${XDG_CACHE_HOME:-$HOME/.cache}/oncotracer/<version>/<executable-sha256>/payload
 ```
 
 Every `--dry-run` uses a separate temporary payload and removes it on success, error, or interruption. A dry-run must not create persistent XDG state, outputs, environments, images, or SIF files.
@@ -441,7 +437,7 @@ Never attach identifiable patient data or private pathology text to a public iss
 
 ## Parallel samples fail while Nextflow starts
 
-Version 2.3.0 fixes two startup races: JVMs sharing an extracted native library,
+Two conditions can interrupt startup: JVMs sharing an extracted native library,
 and multiple first-time launches copying the same distribution JAR across
 filesystems. Errors included `Invalid or corrupt jarfile`, `Unable to access
 jarfile`, class-loading failures, and earlier native-library crashes.
@@ -453,7 +449,7 @@ sequencing work. See [parallel samples](MULTISAMPLE_QUICKSTART.md).
 
 ## Large CNA export or existing-BAM memory failures
 
-Version 2.3.0 replaces the boundary-table Excel export with complete CSV and
+The boundary-table export contains complete CSV and
 compressed CSV files. The error `This sheet is too large` in earlier versions
 was an export failure after calculation; it does not mean the table should be
 trimmed. See [large CNA tables](outputs.md#large-cna-tables).

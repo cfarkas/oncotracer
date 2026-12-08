@@ -85,7 +85,7 @@ def check_installation_is_explicit() -> None:
             fail(f"PyPI installation must not require a source checkout in {relative}")
         if "gh release download v2.0.0" in text:
             fail(f"competing old executable installation in {relative}")
-    advanced = read("docs/installation_details.md").split("### Poetry", 1)[1]
+    advanced = read("docs/developer_guide.md").split("### Poetry", 1)[1]
     clone = "git clone https://github.com/cfarkas/oncotracer.git"
     if clone not in advanced or advanced.index(clone) > advanced.index("cd oncotracer"):
         fail("Poetry development requires an explicit source checkout before use")
@@ -99,7 +99,7 @@ def retired_public_entrypoints(relative: str, text: str) -> list[str]:
 
 
 def check_no_retired_public_entrypoints() -> None:
-    installation_pages = {"README.md", "docs/installation.md", "docs/installation_details.md"}
+    installation_pages = {"README.md", "docs/installation.md", "docs/installation_details.md", "docs/developer_guide.md"}
     for path in markdown_files():
         text = path.read_text(encoding="utf-8")
         relative = path.relative_to(ROOT).as_posix()

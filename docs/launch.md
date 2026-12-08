@@ -1,9 +1,6 @@
 # Run from one sample table
 
-`oncotracer launch` creates the configuration and runs the analysis in Docker.
-You supply the sample table, a new project folder and the preservation method.
-It detects CPU/RAM budgets, pulls the versioned image and prepares missing
-references. You do not need host Conda, R, Nextflow or separate caller installs.
+Use `oncotracer launch` to run a cohort from a comma-separated sample table (CSV). Create one row per sample with its name, files and role. Choose a new project folder and record whether the tissue was fresh or formalin-fixed and paraffin-embedded (FFPE). OncoTracer prepares the reference genome, runs the tools in Docker and writes the results to the project folder.
 
 ## Fresh Illumina
 
@@ -171,6 +168,4 @@ oncotracer check --config my-run/config/run.yml
 oncotracer run --config my-run/config/run.yml --backend docker
 ```
 
-For completed or interrupted v5 results, retain the original application/image
-version. Use a new result directory when validating v6 against an older run.
-The [v5 release guide](releases/5.0.0.md) remains available unchanged.
+Use the original software version to resume an existing analysis. Choose a new project folder when changing versions.

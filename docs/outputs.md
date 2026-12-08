@@ -1,10 +1,14 @@
 # Output files
 
+Open `results/index.html` in the project folder, or click **Open results** in the browser. Start with the sample status. The summary counts a sample as complete once every requested analysis has finished.
+
 ## Start here
 
-1. Click **Open results** in the setup browser, or open `results/index.html`.
-2. Read the run status to see which samples completed.
-3. Open the result tables and plots for those samples.
+| What you want to know | Where to look |
+| --- | --- |
+| Which samples finished? | The dashboard lists completion by sample and analysis. The text summary is `06_workflow_summary/workflow_summary.txt`. |
+| Which DNA regions gained or lost copies? | Check the sample's coverage assessment, then open the copy-number event table in `03_cna_codification/`. |
+| Which variants or methylation classes were reported? | Open the corresponding analysis in the dashboard. An unavailable result means the analysis could not make a call for that sample. |
 
 For a terminal review, set `OUT` to the `outdir` in your YAML:
 

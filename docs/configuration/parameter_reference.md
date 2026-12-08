@@ -28,7 +28,7 @@ Choose one command below. Conda/Poetry install the core CNA tools and verified s
 
 ```bash
 oncotracer install --conda
-oncotracer install --docker --image carlosfarkas/oncotracer:2.3.0-rc.1
+oncotracer install --docker --image carlosfarkas/oncotracer:6.3.1
 oncotracer install --singularity
 ./oncotracer install --poetry
 ```
@@ -302,7 +302,7 @@ CLI values override methylation, classifier, input, and GPU YAML values. Choose 
 | `threads` | up to 16 if not set | CPU worker threads; `--threads` overrides this value |
 | `methylation_gpu_usage` | optional boolean | Override shared GPU selection for methylation only; explicit CLI CPU/GPU takes precedence |
 | `methylation_gpu` | `false` | Legacy methylation-only setting; `gpu_usage` takes precedence. Dorado/Rockfish/MARLIN reserve one GPU; Modkit/Sturgeon use CPU |
-| `methylation_reference_build` | `hg38` | Only supported methylation reference build in v2.3.0 |
+| `methylation_reference_build` | `hg38` | Supported human reference for methylation |
 | `methylation_dorado_executable` | required local executable | Dorado binary; no download or installation |
 | `methylation_modkit_executable` | required local executable | Modkit binary; no download or installation |
 | `methylation_samtools_executable` | `samtools` | Explicit or PATH-resolved SAMtools binary |

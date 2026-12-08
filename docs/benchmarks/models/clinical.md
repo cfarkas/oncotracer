@@ -1,10 +1,10 @@
 # Clinical-group predictions
 
-Supplementary Figure 5 asks whether a single molecular layer can distinguish acute lymphoblastic leukemia (ALL), acute myeloid leukemia (AML) and controls. The analysis included six ALL donors, two AML donors and seven controls with nanopore sequencing of blood or bone marrow.
+Can a single type of DNA measurement distinguish acute lymphoblastic leukemia (ALL), acute myeloid leukemia (AML) and controls? Supplementary Figure 5 compares copy number, genetic variants and methylation in 15 donors. Six had ALL, two had AML and seven were controls. Each provided blood or bone marrow for Nanopore sequencing.
 
 ## Leave-one-donor-out results
 
-Each donor was held out in turn. Feature standardization and the three class means were fitted on the remaining 14 donors. The held-out donor was assigned to the nearest standardized class mean. The chromosome model used 22 relative copy-number measurements. The variant model used six genome-wide substitution proportions. The methylation model used 17 EB50 cell fractions.
+The test set aside one donor, used the other 14 to scale the measurements and calculate an average profile for each group, then assigned the donor to the closest profile. Each donor was tested once for each measurement type that yielded data. The chromosome model used 22 relative copy-number measurements. The variant model used six genome-wide substitution proportions. The methylation model used 17 EB50 cell fractions.
 
 <!-- BEGIN clinical -->
 

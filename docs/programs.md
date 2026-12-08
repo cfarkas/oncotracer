@@ -91,19 +91,19 @@ oncotracer doctor --backend conda
 
 `doctor` uses exact configured prefixes and semantic probes. It does not infer correctness merely because a similarly named command appears first on a login shell's `PATH`.
 
-For the stable CNA Docker image:
+To check the release image:
 
 ```bash
 oncotracer install --docker
 oncotracer doctor --backend docker
 ```
 
-For the dated variant image, inspect the selected toolchain explicitly:
+To record the exact tools in the release image:
 
 ```bash
 oncotracer doctor --backend docker \
-  --image carlosfarkas/oncotracer:2.3.0-rc.1
-docker run --rm carlosfarkas/oncotracer:2.3.0-rc.1 provenance --json
+  --image carlosfarkas/oncotracer:6.3.1
+docker run --rm carlosfarkas/oncotracer:6.3.1 provenance --json
 ```
 
 `doctor` covers the core CNA programs. Selected variant callers and resources
@@ -137,10 +137,6 @@ Preserve:
 - input and reference checksums;
 - explicit package specifications for all core and selected optional Conda prefixes, or the immutable container digest;
 - native trace, state, run manifest, stage-specific version files, and result checksums.
-
-## Frozen v1.1 comparator
-
-The v2 release gate executes the immutable v1.1 workflow as an independent comparator. Its SAMURAI source, Nextflow distribution, containers, and inputs are pinned and audited. This comparator is not part of normal v2 analysis execution.
 
 ## Scientific responsibility
 

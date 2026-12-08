@@ -1,11 +1,6 @@
 # ONT configuration
 
-With the [current GitHub source](../installation_details.md#install-from-github),
-use one named folder per intended ONT library. Select the parent `ONT/` in
-browser or terminal setup; `ONCO-001` and `ONCO-002` become the sample names.
-Named-library discovery is newer than PyPI 2.1.0; its legacy layouts still work.
-All completed FASTQ batches within a library's `fastq_pass` belong to that
-library. Do not combine different libraries merely because they share a patient.
+For an Oxford Nanopore study with one folder per library, select the parent folder in setup. Name each library folder for its sample. You can also select barcodes from a single MinKNOW run.
 
 ```text
 ONT/

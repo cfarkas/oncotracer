@@ -1,9 +1,8 @@
 # Input files and folder layouts
 
-Use [setup](setup.md) for explicit FASTQ paths or [batch setup](auto_params.md)
-for files with matching sample names. This page explains the input formats.
-The CSV blocks create real files: paste through the closing `CSV` line.
-`cat >` replaces the named file if it already exists. [Terminal basics](command_basics.md).
+For Illumina, supply sequencing reads in FASTQ format. Each paired-end library has a forward (R1) and a reverse (R2) file. For Oxford Nanopore, supply passed reads grouped by sample. Methylation analysis also needs matching raw signal (POD5) or modified-base alignments (BAM). [Methylation inputs](configuration/methylation.md)
+
+Use the [browser](first_run.md) or [create a sample table](launch.md). The terminal examples below write the named files in the current directory. [Terminal basics](command_basics.md)
 
 ## Recommended project tree
 

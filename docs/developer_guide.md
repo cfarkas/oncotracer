@@ -5,6 +5,56 @@ This page covers the native v2 source tree, copied executable, documentation, an
 For packaging, installation ownership, and recovery contracts, see
 [implementation details](architecture_details.md).
 
+## Development installations
+
+### Editable development installation
+
+Use an editable checkout when changing OncoTracer's code:
+
+```bash
+git clone --branch main https://github.com/cfarkas/oncotracer.git oncotracer-src
+python3 -m venv oncotracer-env
+oncotracer-env/bin/python -m pip install -e ./oncotracer-src
+source oncotracer-env/bin/activate
+```
+
+Keep both `oncotracer-src` and `oncotracer-env`. Changes in the checkout are used
+by the installed command. Install the scientific tools with
+`oncotracer install --conda` before running an analysis.
+
+### Poetry
+
+Poetry 2.0 or newer is required. Poetry is a source-development route, not the normal binary installation. Clone the repository only for development.
+
+```bash
+git clone https://github.com/cfarkas/oncotracer.git
+cd oncotracer
+./oncotracer install --poetry \
+  --prefix /path/to/my/oncotracer-v2-dev-envs
+
+/path/to/my/oncotracer-v2-dev-envs-poetry/poetry-runtime/bin/oncotracer --version
+/path/to/my/oncotracer-v2-dev-envs-poetry/poetry-runtime/bin/oncotracer doctor \
+  --backend poetry
+```
+
+`./oncotracer install --poetry` installs the locked Python launcher into the
+explicit, OncoTracer-owned `poetry-runtime` child and creates the same five
+core Conda environments plus the verified variant environment. It does not select or modify Poetry's global
+environment, another checkout's virtual environment, or an existing unowned
+prefix. OncoTracer first builds a wheel from an exact clean checkout in an
+isolated transaction tree, then invokes only the final virtual environment's
+Python and pip to install that wheel with dependencies and indexes disabled.
+Poetry's configuration, data, build environment, and caches remain inside the
+transaction; the checkout, ambient interpreter, global site-packages, and
+checkout-local `.venv` are unchanged.
+Poetry alone does not provide R, BWA, samtools, Picard, HMMcopy, ichorCNA, or
+GISTIC2.
+
+Installer options are backend-specific. `--prefix` is accepted only for Conda
+and Poetry, while `--image` and `--sif` apply only to the relevant container
+backend. OncoTracer rejects irrelevant combinations instead of silently
+ignoring a path or force request.
+
 ## Source checks
 
 ```bash

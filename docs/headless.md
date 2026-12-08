@@ -17,7 +17,7 @@ oncotracer --interactive --backend conda
 
 The first command only reports hardware and suggests **parallel samples × cores per
 sample**, such as 5 jobs × 8 cores or 4 jobs × 10 cores when CPU and RAM allow.
-Choose the combination in setup. Both spellings require the current GitHub source.
+Choose the combination in setup.
 See [sample-job planning and shared-server budgets](MULTISAMPLE_QUICKSTART.md).
 
 ## Choose your setup route
@@ -117,11 +117,11 @@ oncotracer setup --non-interactive \
   --sample-name sampleA --status tumor \
   --fastq-1 /data/illumina/sampleA_R1.fastq.gz \
   --fastq-2 /data/illumina/sampleA_R2.fastq.gz \
-  --backend docker --image carlosfarkas/oncotracer:2.3.0-rc.1 \
+  --backend docker --image carlosfarkas/oncotracer:6.3.1 \
   --threads 8
 oncotracer check --config /work/docker-study/config/run.yml
 oncotracer run --backend docker \
-  --image carlosfarkas/oncotracer:2.3.0-rc.1 \
+  --image carlosfarkas/oncotracer:6.3.1 \
   --config /work/docker-study/config/run.yml
 ```
 

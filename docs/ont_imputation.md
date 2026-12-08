@@ -15,7 +15,7 @@ nextflow run main.nf --interactive --backend conda
 
 Select **Oxford Nanopore**, choose **Small variants**, and set **ONT population
 imputation → QUILT2**. Optionally enable **Add Monte Carlo linkage testing**.
-For Docker, use `--backend docker` with an image built from this source.
+For Docker, use `--backend docker` with the [release image](installation.md).
 The same choices are available when reviewing a saved analysis. Analysis starts
 only after saving, checking and choosing **Run analysis**.
 
@@ -146,7 +146,7 @@ for final verification in the same process while its path, device, inode, size,
 modification time and change time remain unchanged. Recently written files are
 always read in full. Patient VCF/index hashes and their structural checks also
 remain full checks. This in-memory cache is discarded on exit and cannot skip
-reference hashing in a later run. See the [measured reference checks](benchmarks/2026-11-07.md#repeated-quilt2-reference-checks).
+reference hashing in a later run.
 
 The configured budget applies to one analysis. Independent projects need separate
 budgets; the controller does not increase Docker limits or coordinate unrelated

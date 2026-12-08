@@ -1,5 +1,5 @@
 site_name: OncoTracer
-site_description: Native auditable LP-WGS CNA analysis for ONT and Illumina data
+site_description: OncoTracer user guide for copy-number, small-variant and Nanopore methylation analysis
 site_author: OncoTracer developers
 site_url: https://cfarkas.github.io/oncotracer/
 repo_name: cfarkas/oncotracer
@@ -18,83 +18,69 @@ theme:
   features:
     - navigation.sections
     - content.code.copy
-    - content.action.edit
     - navigation.tabs
     - navigation.top
     - toc.follow
     - search.suggest
     - search.highlight
 
+# Only the user manual is published. Release records stay at their repository paths.
+exclude_docs: |
+  /architecture_details.md
+  /developer_guide.md
+  /parity_release.md
+  /poetry.md
+  /repository_guide.md
+  /releases/
+  /benchmarks/2026-*.md
+  /assets/benchmarks/
+  /assets/tutorial/*-compatibility.json
+  /assets/tutorial/*-recording.json
+  /glimpse2_repair.txt
+  /requirements.txt
+
 nav:
   - Home: index.md
-  - Getting Started:
-      - Install — Conda or Docker: installation.md
-      - First run — inputs and automatic setup: first_run.md
-      - Run from a Sample Table: launch.md
-      - Interactive Browser Demo: browser_demo.md
-      - Set Up Your Own Data: setup.md
-      - CLI and Headless Servers: headless.md
-      - Nextflow Entry: nextflow_entry.md
-      - GPU Usage: gpu.md
-      - Run, Stop and Resume: running.md
-      - How OncoTracer Works: native_architecture.md
-      - Uninstall: uninstall.md
-  - Tutorials:
-      - QuickStart 1 — Illumina + ONT: quick_start.md
-      - QuickStart 2 — HCC1143: public_cohort.md
-      - QuickStarts from the Terminal: quickstart_terminal.md
-      - After ONT — CpG Classifier Groups: post_ont_cpg.md
-      - Complete PRJNA754199 archive: full_tutorial.md
-      - Mock cohort — six tumors + four independent normals: six_tumor_four_normal.md
-  - Analyses and Results:
-      - Small-Variant Calling: variants.md
-      - ONT Imputation with QUILT2: ont_imputation.md
-      - Read-backed Haplotype Evidence: haplotype_evidence.md
-      - ANNOVAR Annotation: annovar.md
-      - ONT Methylation: configuration/methylation.md
-      - LLM-Assisted Reports: llm_reports.md
-      - Manuscript Figures: paper_report.md
-      - Output Files: outputs.md
-      - Results Gallery: gallery.md
-      - Models and Pathology: models_pathology.md
-      - CNA Evidence and Uncertainty: cna_evidence_assessment.md
+  - User guide:
+      - Install OncoTracer: installation.md
+      - Run your first sample: first_run.md
+      - Input files and sample names: inputs.md
+      - Run from a sample table: launch.md
+      - Stop or resume a run: running.md
+      - Read the results: outputs.md
+      - Troubleshooting: troubleshooting.md
   - Model benchmarks:
       - Cell fractions and confusion matrices: benchmarks/models/index.md
       - Clinical-group predictions: benchmarks/models/clinical.md
+  - Tutorials:
+      - Illumina and Nanopore reads: quick_start.md
+      - Three Illumina libraries (HCC1143): public_cohort.md
+      - Run the tutorials in a terminal: quickstart_terminal.md
+      - Classify Nanopore samples by methylation: post_ont_cpg.md
+      - More examples:
+          - Try the browser: browser_demo.md
+          - Six tumors and four controls: six_tumor_four_normal.md
+          - An entire public cohort (PRJNA754199): full_tutorial.md
+          - Example results: gallery.md
   - Reference:
-      - Input preparation:
-          - Copy Commands and Create Tables: command_basics.md
-          - Input Files and Folder Layouts: inputs.md
-          - Batch Setup — Many FASTQs: auto_params.md
-          - Genome Indexes: reference_indexes.md
-      - Configuration:
-          - Choose a Configuration Route: configuration.md
-          - Manual YAML Editing: configuration/yaml_basics.md
-          - Illumina Setup: configuration/illumina.md
-          - ONT Setup: configuration/ont.md
-          - Methylation Resource Reference: configuration/methylation_reference.md
-          - Pathology and Classifier: configuration/pathology.md
-          - Advanced Refinement: configuration/refinement.md
-          - Canonical Native YAML: configuration_v2.md
-          - All Parameters: configuration/parameter_reference.md
-      - Execution:
-          - Detailed Execution Reference: running_details.md
-          - Variant Examples and Reference: variants_reference.md
-          - Execution Environments: containers.md
-          - Advanced Installation: installation_details.md
-          - Programs and Provenance: programs.md
-  - Help and Development:
-      - Troubleshooting: troubleshooting.md
-      - Repository Map: repository_guide.md
-      - Citation and Research Use: citation_research_use.md
-      - Developer Guide: developer_guide.md
-      - Poetry Development Install: poetry.md
-      - Implementation Details: architecture_details.md
-      - Version 6.3.1 patch: releases/6.3.1.md
-      - Version 6.3 release: releases/6.3.0.md
-      - Parity and release gate: parity_release.md
-      - Version 5 completed study benchmark: benchmarks/2026-11-23.md
-      - Resource scheduling benchmark: benchmarks/2026-11-07.md
+      - Analyses:
+          - How OncoTracer works: native_architecture.md
+          - Assess copy-number changes: cna_evidence_assessment.md
+          - Call small variants: variants.md
+          - Impute Nanopore variants: ont_imputation.md
+          - Analyze Nanopore methylation: configuration/methylation.md
+          - Interpret classifier results: models_pathology.md
+      - Sample preparation and settings:
+          - Configure a run: configuration.md
+          - Illumina libraries: configuration/illumina.md
+          - Nanopore libraries: configuration/ont.md
+          - Prepare genome indexes: reference_indexes.md
+          - Parameter reference: configuration/parameter_reference.md
+      - Compute and reporting:
+          - Run over SSH: headless.md
+          - Use a GPU: gpu.md
+          - Choose an execution environment: containers.md
+          - Report or cite an analysis: citation_research_use.md
 
 markdown_extensions:
   - md_in_html

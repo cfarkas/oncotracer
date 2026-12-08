@@ -1,176 +1,57 @@
-# Your first OncoTracer run
+# Run your first sample
 
-Use the browser setup if you are starting with your own data. You do not need to
-edit a YAML file or collect paths to every analysis tool. OncoTracer creates the
-configuration from your choices and checks it before enabling **Run analysis**.
+This guide starts with sequencing files on your computer and ends with a results dashboard. To practice with public reads, use the [Illumina and Nanopore tutorial](quick_start.md).
 
 ## What you provide, and what OncoTracer prepares
 
-| You provide or confirm | OncoTracer prepares or checks |
+| Bring to setup | What to enter or select |
 | --- | --- |
-| Completed sequencing files and their locations | Discovers FASTQ files, groups lanes or ONT libraries, and checks that the selected files exist. Your original files stay in place. |
-| Sample names, Cancer/Normal roles, and Fresh/FFPE preservation from your records | Writes the sample tables and `config/run.yml`. Sample names do not determine biological roles. |
-| For methylation: the specimen tissue and suitable signal files | Checks the selected methylation inputs and prepares both classifiers when needed. You assign each sample to MARLIN, Sturgeon or Skip methylation. |
-| Which analyses to run, including which samples should skip methylation | Saves those choices. Skipping methylation for a sample keeps its other selected analyses. |
-| A project folder outside the input folders | Creates configuration and results folders. It can download a prepared hg38 reference or reuse a compatible reference you select. |
-| Approval for a proposed tool installation and any required license acceptance | Installs the selected runtime, verifies it, and prepares permitted models and reference files. Completed downloads are reused. |
-| Review of the suggested CPU, RAM and GPU allocation | Detects available hardware and offers allocation settings. CPU and RAM limits apply to the whole project. |
+| Completed sequencing files | For paired-end Illumina, select both FASTQ files (R1 and R2). For Nanopore, select the library folder with the passed reads in `fastq_pass/`. [File layouts](inputs.md) |
+| Sample records | Enter one ID per sample. Use your records to assign **Cancer** or **Normal** and select **Fresh** or **FFPE** (formalin-fixed, paraffin-embedded). For methylation, also provide the specimen tissue. |
+| A project folder | Choose a folder outside your input directories. OncoTracer writes its settings in `config/` and its reports in `results/`. |
 
-OncoTracer cannot recover sample identities, diagnoses, preservation methods or
-sequencing chemistry from incomplete records. Review these choices yourself.
-A methylation classifier score is a research result, not a diagnosis.
+OncoTracer checks the files, prepares the reference genome and suggests a memory and processor budget. You can reuse an existing [reference index](reference_indexes.md).
 
-## 1. Install the small application
+## 1. Open setup
 
-Use Linux x86-64, Python 3.10–3.13 and [Docker Engine](https://docs.docker.com/engine/install/).
-Check that `docker info` works as your normal user. Docker Engine, operating-system
-permissions and NVIDIA drivers must be prepared on the host; the browser does
-not install or reconfigure them.
+After [installation](installation.md), run:
 
 ```bash
-python3 -m venv oncotracer-env
-source oncotracer-env/bin/activate
-python -m pip install "https://github.com/cfarkas/oncotracer/releases/download/v6.3.1/oncotracer-6.3.1-py3-none-any.whl"
-oncotracer interactive --backend docker
+oncotracer --interactive --backend docker
 ```
 
-Keep this terminal open. If a browser does not open, copy the complete URL printed
-in the terminal, including the part after `#`. For a remote server, follow
-[the SSH instructions](headless.md#remote-browser-through-ssh).
+Keep the terminal open. Open the full address printed there, including the part after `#`. If you work on a remote server, use the [SSH instructions](headless.md#remote-browser-through-ssh).
 
-You do not need Git, host R, Nextflow or host Conda for this Docker route. See
-[installation and storage requirements](installation.md#requirements) before a
-large run. Input files, references, the image and results all require disk space.
+## 2. Check the analysis tools
 
-## 2. Review the automatic dependency check
+If setup reports a missing image, review the proposed download and click **Install and verify**. Wait for verification to finish. The first installation can take time to download the programs and references.
 
-The first card checks the installed application, Docker access, the selected
-image and its tools. It also checks the latest published OncoTracer release.
-Opening the page does not install software or start an analysis.
+## 3. Select the samples
 
-If something is missing, review the proposed image or installation folder, then
-click **Install and verify**. The browser displays the progress and log. Wait
-until verification finishes before using that runtime. **Stop** stops the
-installer; **Retry** retries a failed installation. Existing download layers are
-reused where possible.
-
-An explicit custom or digest-pinned image is not silently replaced. If GitHub is
-unreachable, local checks still run and the update status is reported as unknown.
-If no supported runtime can be installed, the check gives the next command or
-host prerequisite to fix. Advanced users can select [Conda](installation_details.md)
-instead of Docker.
-
-## 3. Select files and assign samples
-
-Choose **Illumina** or **Oxford Nanopore**, then **Fresh** or **FFPE** from your
-specimen records. Browse to the input folder and discover the FASTQs. Review the
-sample list before assigning Cancer or Normal roles.
-
-- **Illumina:** provide R1/R2 FASTQs for paired-end data. Multiple lanes can belong
-  to one sample. Use a separate project for single-end data.
-- **ONT:** each named library can have its own `fastq_pass` folder. Barcode-based
-  MinKNOW runs and single libraries are also supported. Do not pool different
-  patients into one library entry.
-
-Rename samples if needed. The Cancer/Normal assignment controls their analysis
-roles; custom labels still require a role. Input files are not renamed or moved.
+Choose **Illumina** or **Oxford Nanopore** and select the preservation method. Browse to the reads and check the sample list. Pair the correct R1 and R2 files. For Nanopore, keep each person's library or barcode separate. Assign each sample its role and select the project folder.
 
 ## 4. Choose analyses and methylation inputs
 
-Selecting ONT alone does not enable methylation. Under **Analysis**, choose
-**CNA and methylation** to run both branches, or **Methylation classification**
-for methylation alone. Variants are a separate option.
+Choose **Copy-number analysis (CNA)** to find DNA gains and losses. Enable small-variant calling if you also want single-base changes and short insertions or deletions. For Nanopore methylation, choose **CNA and methylation** or **Methylation classification**.
 
-Drag each sample into one of the three groups, or use its dropdown:
-
-- **MARLIN:** leukemia research in blood/marrow.
-- **Sturgeon:** CNS tumor research.
-- **Skip methylation:** other cancers, uncertain specimen types or samples without
-  suitable signal. In a combined run, these samples keep CNA and selected variants.
-
-![MARLIN, Sturgeon and Skip methylation sample groups](assets/tutorial/methylation-6.3-assignments.png)
-
-*Version 6.3 setup with synthetic examples; no patient data or predictions.*
-
-Both classifier groups run in the same project. Cancer/Normal roles and sample
-names never assign a classifier automatically. Review the Sturgeon license and
-accept it before using that classifier.
-
-| What remains from the ONT run | What to select |
+| Nanopore input available | Select in setup |
 | --- | --- |
-| Matching raw POD5 files, even if methylation was not called during sequencing | Choose **Rockfish** and the POD5 folder. OncoTracer can call methylation from compatible raw signal. |
-| Matching BAMs containing `MM` and `ML` modified-base tags | Choose **Modkit** and the modified-base BAM input to reuse the recorded calls. |
-| Only FASTQs or ordinary BAMs without modification tags; no POD5 | Choose **Continue without methylation**. CNA and selected variants can still run. |
+| Reads and matching raw signal in POD5 files | **Rockfish**. Its managed profile requires R10.4.1 E8.2, 400 bases/s, 5 kHz signal. Check the sequencing record. |
+| Reads and matching BAM files containing modified-base calls (`MM` and `ML` tags) | **Modkit** to reuse those calls. |
+| Only FASTQ files or ordinary alignments | **Skip methylation** for that sample. It can still contribute to copy-number or variant analysis. |
 
-Rockfish's managed profile requires compatible R10.4.1 E8.2, 400 bases/s, 5 kHz
-signal. Confirm the flow cell and basecalling profile from sequencing records;
-Fresh/FFPE is not a substitute for chemistry information. See the
-[ONT input guide](launch.md#ont-with-methylation) for supported profiles.
+Assign blood and bone marrow samples to **MARLIN** for leukemia research. Assign central nervous system samples to **Sturgeon** for brain tumor research. Use **Skip methylation** for other tissues or unknown specimen types. Both classifier groups can run in one project. Classifier outputs are research predictions.
 
-The page shows the number assigned to each classifier and the number skipped.
-**Save configuration and check** records the choices in
-`config/methylation_assignments.tsv`, alongside `config/run.yml`. The review
-shows **CNA**, **Small variants** and **Methylation** as enabled or off, followed
-by each sample's classifier. The same assignments remain visible during the run.
-If no sample needs methylation, click **Continue without methylation**.
+![Sample assignment controls for MARLIN, Sturgeon and Skip methylation](assets/tutorial/methylation-6.3-assignments.png)
 
-A detected BAM filename does not prove that methylation calls exist. During
-processing, OncoTracer checks matching reads and modification tags. If matching
-reads have no recorded calls, it reports `methylation_unavailable` and produces
-no methylation prediction for them. This is not a measurement of zero
-methylation. Other usable samples and the selected CNA/variant analyses continue.
-An input with mismatched read IDs remains an input error.
+Review the license before using Sturgeon or FFPErase. For other chemistries, file formats or optional tools, see [Nanopore methylation](configuration/methylation.md) and [small variants](variants.md).
 
-## 5. Review resources, save, and run
+## 5. Start the analysis
 
-Choose a dedicated project folder outside the input folders. Keep automatic
-reference preparation unless you already have a compatible reference cache.
-Review the CPU/RAM allocation; do not allocate the same available memory to
-several simultaneous projects. For GPU processing, the host also needs
-[NVIDIA container support](gpu.md).
+Review the processor and memory budget. Click **Save configuration and check**. Confirm the sample names, enabled analyses and project folder. Resolve any errors shown, then click **Run analysis**. The browser displays progress for each sample.
 
-Docker supplies the supported caller environments. OncoTracer downloads required
-references and managed models when they are needed. Sturgeon software/models
-require your license acknowledgement and are downloaded privately. FFPErase also
-requires acceptance of its terms for the relevant Illumina workflow. ANNOVAR is
-optional and separately licensed: provide an existing permitted installation
-if you want to use it. OncoTracer does not supply that license.
+## 6. Open or resume your results
 
-Click **Save configuration and check**. Review the sample list, analyses and
-resource limits. Correct any reported errors, then click **Run analysis**.
-Saving settings may prepare required resources; it does not start the sequencing
-analysis. The first setup/run takes longer because downloads are not cached yet.
-Follow progress and use **Open results** when outputs become available.
+Click **Open results**, or open `results/index.html` in the project folder. Check which samples completed each requested analysis before interpreting the tables or plots. The saved settings are in `config/run.yml`. [Read the results](outputs.md)
 
-## 6. Keep or resume your project
-
-The generated settings are in `PROJECT/config/run.yml`; results are in
-`PROJECT/results`. Keep the configuration and logs with the results. The
-[output guide](outputs.md) explains the reports and per-sample status files.
-
-To resume from a terminal:
-
-```bash
-oncotracer run --config /full/path/to/PROJECT/config/run.yml --backend docker
-```
-
-Reuse the same version and recorded configuration for an existing result.
-OncoTracer checks recorded outputs before reusing them. Use a new project for a
-new sample selection or a comparison between versions.
-
-## If setup cannot proceed
-
-- **The image installed, but the page still shows an old version:** update the
-  Python application in its active environment, save your work, and restart
-  `oncotracer interactive`. Updating Docker does not update an already running
-  launcher. Follow [the upgrade commands](installation.md#upgrade-the-launcher).
-- **No methylation input:** turn methylation off for that sample, or select the
-  matching POD5/MM/ML files. Do not substitute a CNA alignment BAM.
-- **A download or installation failed:** read the displayed log, correct the
-  reported cause, and retry. Do not delete completed caches just to retry.
-- **Prefer terminal questions:** use `oncotracer setup --terminal --backend docker`.
-  It checks dependencies and asks before installing them too.
-
-For repeatable scripted runs, use [one sample table](launch.md). The extensive
-[configuration reference](configuration/parameter_reference.md) is for advanced settings; it
-is not a checklist of fields every new user must supply.
+To resume, choose **Continue an existing analysis** and select the same project. OncoTracer checks completed outputs and runs the remaining steps. [Stop or resume a run](running.md#resume-behavior)

@@ -104,8 +104,7 @@ Continue only when all six lines say `OK`. The versioned manifest records each
 exact size and MD5 checksum. Repeat an interrupted `curl` command to resume.
 
 If ENA HTTPS fails, replace `https://` with `ftp://` in those download commands,
-then repeat all six MD5 checks. The [verified download helper](parity_release.md)
-provides the same recovery for CI.
+and verify all six files again. If both addresses fail, use an existing copy only when its size and MD5 match the manifest.
 
 <a id="2-open-setup-and-run"></a>
 
