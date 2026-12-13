@@ -61,7 +61,7 @@ oncotracer launch --samples ffpe.csv --project ffpe-run --specimen ffpe --accept
 
 Review [FFPErase terms](https://github.com/papaemmelab/nf-ffperase/blob/b0dd56cbd0a939896a966b9ce30c4d719b158170/LICENSE) before accepting. CNS classification similarly requires `--accept-sturgeon-license` after reviewing the [Sturgeon license](https://github.com/UMCUGenetics/sturgeon/blob/main/LICENSE). Its software and model are prepared privately. MARLIN and the permitted caller runtimes are supplied by Docker. Rockfish is the default; `--methylation-caller modkit` reuses modified-base BAMs. Compatible raw signal remains necessary for Rockfish.
 
-Version 7 adds `oncotracer compare-cna` for projects with at least five comparable normal controls. It checks broad changes in read depth that can be missed by segmentation. See [release details](docs/releases/7.0.0.md) and [CNA evidence](docs/cna_evidence_assessment.md). GPU methylation also requires the [NVIDIA container setup](docs/gpu.md).
+Use `oncotracer compare-cna` with five or more matched controls. See [release details](docs/releases/7.0.0.md) and [CNA evidence](docs/cna_evidence_assessment.md). GPU methylation also requires the [NVIDIA container setup](docs/gpu.md).
 
 ## Run a saved project
 
@@ -69,7 +69,7 @@ Version 7 adds `oncotracer compare-cna` for projects with at least five comparab
 oncotracer run --config /path/to/project/config/run.yml --backend docker
 ```
 
-Keep the recorded version for earlier results. Use a new directory for v7 comparisons. Conda remains supported through `oncotracer install --conda` and `oncotracer --interactive --backend conda`.
+Keep earlier results separate. For Conda, use `oncotracer install --conda` and `oncotracer --interactive --backend conda`.
 
 ## Set up your analysis
 
