@@ -598,7 +598,7 @@ jobs:
           BENCHMARK_SOURCE="$(jq -r .benchmark_source_sha256 "$BENCHMARK_DIR/benchmark_summary.json")"
           git merge-base --is-ancestor "$BENCHMARK_COMMIT" "$MAIN_SHA"
           # Preserve the historical v5 study evidence without presenting its
-          # timings as measurements of the new v6 runtime. Current v6 validation
+          # timings as measurements of the v7 runtime. Current v7 validation
           # is supplied by the exact-commit CI and public-data parity gates.
           git diff --exit-code v5.0.0 "$MAIN_SHA" -- \
             docs/assets/benchmarks/2026-11-23-v5 docs/releases/5.0.0.md
@@ -645,7 +645,7 @@ jobs:
                 version: "5.0.0",
                 historical: true,
                 scientific_runtime_source_unchanged: false,
-                scope: "Historical v5 study only; these timings do not measure v6. Current v6 evidence is the exact-commit CI and public-data parity audit."
+                scope: "Timings describe the historical v5 study. For v7, see CI and the public data parity audits for this commit."
               },
               native_nextflow_required: false,
               container: {

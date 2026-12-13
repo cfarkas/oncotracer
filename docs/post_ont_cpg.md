@@ -1,6 +1,6 @@
 # After ONT: drag samples into a CpG classifier
 
-Version 6.3 supports **MARLIN and Sturgeon in one project**, with an explicit
+OncoTracer supports **MARLIN and Sturgeon in one project**, with an explicit
 **Skip methylation** group. Rockfish is the default caller and requires compatible
 raw POD5. Choose Modkit to reuse existing MM/ML calls.
 

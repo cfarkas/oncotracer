@@ -1,6 +1,6 @@
 # Native scientific regression and release
 
-Version 6.0 gates both public QuickStarts against native 3.0.0 commit `4b8a1d320360c16df210843bce906d2116a1551b`, source archive SHA256 `08a981f0148e79768def515426e113d3d98940dd34032ee48466196f3e40d921`. This is the pinned scientific pipeline validated for Figure 1. Baseline and candidate independently start from authenticated public FASTQs and use the same committed scientific environment definitions. No study samples enter public CI.
+Version 7.0 checks both public QuickStarts against native 3.0.0 commit `4b8a1d320360c16df210843bce906d2116a1551b`, source archive SHA256 `08a981f0148e79768def515426e113d3d98940dd34032ee48466196f3e40d921`. This is the pinned scientific pipeline validated for Figure 1. Baseline and candidate independently start from authenticated public FASTQs and use the same committed scientific environment definitions. No study samples enter public CI.
 
 The current audit requires exact accepted CNA event coordinates, states and mean log2 values; matching QC decisions; complete dense-sample workflows; and the expected QC-limited outcome for sparse ONT. Corrected profile correlation, shared bins, event coverage recall and precision must each reach 0.9999, with median corrected-profile difference at most 0.0001. The multi-sample candidate must also produce its complete cohort figure. The publisher recomputes comparisons from sealed evidence and checks both executable/source identities.
 

@@ -44,7 +44,7 @@ def bundled_executable(key):
     if os.environ.get('ONCOTRACER_CONTAINER_RUNTIME') != 'docker':
         raise OncoTracerError(key+': bundled tools require --backend docker. Use launch or configure an external executable for this backend.')
     if not path.is_file() or not os.access(path, os.X_OK):
-        raise OncoTracerError('Selected image lacks '+key+'. Use the OncoTracer v6 image or rebuild its managed runtimes.')
+        raise OncoTracerError('Selected image lacks '+key+'. Use the matching OncoTracer image or rebuild its managed runtimes.')
     return path
 
 
@@ -319,7 +319,7 @@ def prepare_private_sturgeon(root, *, acknowledged):
 
 def prepare(cache,classifiers,*,caller='rockfish',accept_sturgeon_license=False):
     if os.environ.get('ONCOTRACER_CONTAINER_RUNTIME')!='docker':
-        raise OncoTracerError('Managed resource preparation runs inside the OncoTracer v6 image')
+        raise OncoTracerError('Managed resource preparation runs inside the matching OncoTracer image')
     if not set(classifiers).issubset({'marlin','sturgeon'}) or not classifiers:
         raise OncoTracerError('Select marlin and/or sturgeon')
     if caller not in ('rockfish','modkit'):raise OncoTracerError('Choose rockfish or modkit')

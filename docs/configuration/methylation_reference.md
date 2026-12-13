@@ -1,6 +1,6 @@
 # Methylation resource and processing reference
 
-Version 6 uses Rockfish by default. [Launch with Docker](../launch.md) prepares the
+OncoTracer uses Rockfish by default. [Launch with Docker](../launch.md) prepares the
 pinned tools and models without manual path entry. The image supplies Rockfish,
 MARLIN, Modkit and classifier dependencies. Dorado and Sturgeon are prepared in
 a private cache; Sturgeon requires acknowledgement of its upstream license.
