@@ -46,7 +46,8 @@ def measure(model, region):
     bins = [b for b in matched if start <= b["start"] and b["end"] <= end]
     bases = sum(b["end"] - b["start"] + 1 for b in bins)
     obs = sum(b["reads"] for b in bins)
-    exp = sum(b["expected"] for b in bins)
+    # Keep control contrasts reproducible across Python summation algorithms.
+    exp = math.fsum(b["expected"] for b in bins)
     data = dict(
         scale=scale,
         region=name,
@@ -74,7 +75,7 @@ def measure(model, region):
     parts = [bins[i * len(bins) // 4 : (i + 1) * len(bins) // 4] for i in range(4)]
     for label, part in zip(BLOCKS, [*parts, bins[::2], bins[1::2]]):
         a = sum(b["reads"] for b in part)
-        b = sum(b["expected"] for b in part)
+        b = math.fsum(b["expected"] for b in part)
         if min(a, b) >= 20:
             data[label] = math.log2(a / b)
     return data

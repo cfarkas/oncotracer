@@ -23,6 +23,12 @@ from tests.test_native_methylation import Fixture
 
 class SetupTests(unittest.TestCase):
     def setUp(self):
+        # First use must ignore any Docker or Conda defaults saved by the developer.
+        config = tempfile.TemporaryDirectory()
+        self.addCleanup(config.cleanup)
+        settings = patch.dict(os.environ, XDG_CONFIG_HOME=config.name)
+        settings.start()
+        self.addCleanup(settings.stop)
         # Dependency approval has its own terminal and browser integration tests.
         patcher = patch('oncotracer_cli.startup_dependencies.terminal_setup')
         patcher.start(); self.addCleanup(patcher.stop)
