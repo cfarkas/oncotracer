@@ -258,3 +258,34 @@ endpoint in the intended population, including calibration, discrimination and
 uncertainty; see [TRIPOD](https://www.bmj.com/content/350/bmj.g7594). HTML/PDF
 reports include these limitations with the underlying findings. A CNA-flat or
 unassessable result does not exclude cancer.
+
+## Compare broad changes with controls
+
+Use `compare-cna` when part of a chromosome appears to change depth within a longer segment. Use independent controls prepared with the same platform, protocol, genome build and binning. A mismatch between tumors and controls can look like a change in copy number. A cell line, a repeated run or a second aliquot of a donor does not count as another independent control.
+
+Make a tab-separated file with one line per library. Each sample must match a column in the original QDNAseq count matrix. The path may be absolute or relative to the manifest. Multiple matrices must use the same ordered GRCh38 bins. This example assumes a single matrix in the same directory.
+
+```text
+sample	role	counts
+T1	tumor	broad_cna_counts.tsv.gz
+N1	normal	broad_cna_counts.tsv.gz
+N2	normal	broad_cna_counts.tsv.gz
+N3	normal	broad_cna_counts.tsv.gz
+N4	normal	broad_cna_counts.tsv.gz
+N5	normal	broad_cna_counts.tsv.gz
+N6	normal	broad_cna_counts.tsv.gz
+```
+
+```bash
+oncotracer compare-cna --manifest samples.tsv --output comparison
+```
+
+Read `relative_cna.tsv` for retained regions and `relative_cna_decisions.tsv` for every test. `relative_cna.json` records the policy and counts. Coordinates start at 1 and include both ends. Arms and windows may overlap. Never add their lengths without taking the union.
+
+Each region needs at least five usable controls. The tested sample is always excluded from its own baseline. Six or more controls allow the same check on the controls. The program matches bins by GC content and mappability on other autosomes and subtracts the median control log₂ ratio. It requires at least 5,000 reads genome-wide, 100 observed and 100 expected reads in the region, 10 matched bins, 80% of usable bins matched and at least 5 Mb covering at least 60% of the region. Each block needs at least 20 observed and expected reads.
+
+* Arms require an absolute difference of at least 0.30. Only the long arm is tested for acrocentric autosomes.
+* Complete, nonoverlapping 20 Mb windows start at the first base of each autosome. Each needs an absolute difference of at least 0.20 and a neighboring window passing in the same direction.
+* Both cutoffs increase to the largest absolute deviation of a control from the median of the remaining controls when that is higher. Odd and even bins and at least three of four successive blocks must each support the direction by at least 0.15 log₂ units.
+
+These are research thresholds. The checks use the same reads and provide no independent confirmation or calibrated false discovery rate. The boundaries are approximate. Relative gains and losses do not establish ploidy, somatic origin or diagnosis. Rejected and insufficient intervals cannot rule out an alteration.

@@ -12,7 +12,6 @@ import html
 import io
 import json
 import math
-from pathlib import Path
 from statistics import median
 
 from .broad_cna import prepare_bins, _mad
@@ -210,6 +209,7 @@ def publish_guard(raw_dir, output_dir, counts_dir, caller, assessment, policy):
     required_indices = {i for i, e in enumerate(events) if requires_read_support(e, samples[e['sample']])}
     required = {events[i]['sample'] for i in required_indices}
     decisions = {}
+    # A missing coverage record must never cause an unchecked call to pass.
     for name, rows in raw_sample_rows(counts_dir, caller, sorted(required)):
         indices = [i for i,e in enumerate(events) if e['sample'] == name and i in required_indices]
         if indices:
@@ -217,6 +217,8 @@ def publish_guard(raw_dir, output_dir, counts_dir, caller, assessment, policy):
                 decisions[i] = decision
     accepted, audit = [], []
     for i, event in enumerate(events):
+        if i in required_indices and i not in decisions:
+            raise OncoTracerError('Missing read-support decision for a required event')
         decision = decisions.get(i, {'decision':'retained', 'reason':'standard_coverage_study_sample'})
         if decision['decision'] == 'retained': accepted.append(event)
         audit.append(dict(event, sample_role=samples[event['sample']].get('sample_role','unknown'), **decision))

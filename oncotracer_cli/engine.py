@@ -13,7 +13,6 @@ import os
 import re
 import shutil
 import stat
-import statistics
 import sys
 import tempfile
 from dataclasses import dataclass, field
@@ -22,7 +21,7 @@ from typing import Iterable, Iterator, Mapping, Sequence
 
 from . import __version__
 from .fastq_inputs import FastqInput, fastq_paths, parse_fastq_field
-from .variants import resolve_variant_request, variant_plan, preflight_variant_tools, run_variants
+from .variants import resolve_variant_request, variant_plan, run_variants
 from .classifier import run_native_classifier
 from .methylation import (
     MethylationRequest,
@@ -2323,8 +2322,8 @@ def _align_illumina_locked(
                     str(max(1, threads // 2)), "-o", str(lane_bam), "-"]
             stage = f"illumina-align-{lane}"
             legacy_bwa, legacy_sort = list(bwa), list(sort)
-            def legacy(cpu):
-                left, right = list(legacy_bwa), list(legacy_sort)
+            def legacy(cpu, mapper=legacy_bwa, sorter=legacy_sort):
+                left, right = list(mapper), list(sorter)
                 left[left.index('-t') + 1] = str(cpu)
                 right[right.index('-@') + 1] = str(max(1, cpu // 2))
                 return left + ['|'] + right
@@ -2345,7 +2344,7 @@ def _align_illumina_locked(
             merge = [toolchain.executable("core", "samtools"), "merge", "-f", "-@",
                      str(max(1, threads // 2)), "-o", str(bam), *[str(path) for path in lane_bams]]
             stage = f"illumina-align-{sample.sample}"
-            def legacy_merge(cpu):
+            def legacy_merge(cpu, merge=merge):
                 command = list(merge)
                 command[command.index('-@') + 1] = str(max(1, cpu // 2))
                 return command
@@ -2595,7 +2594,7 @@ def _align_ont_locked(
             "-",
         ]
         legacy_left, legacy_right = list(left), list(right)
-        def legacy(cpu):
+        def legacy(cpu, legacy_left=legacy_left, legacy_right=legacy_right):
             before, after = list(legacy_left), list(legacy_right)
             before[before.index('-t') + 1] = str(cpu)
             after[after.index('-@') + 1] = str(max(1, cpu // 2))

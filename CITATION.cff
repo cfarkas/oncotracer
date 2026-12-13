@@ -1,13 +1,13 @@
 cff-version: 1.2.0
-message: "Citation metadata is a placeholder until a formal OncoTracer citation or DOI is available."
+message: "Cite the release used for your analysis and the methods run with it."
 title: "OncoTracer: reproducible LP-WGS CNA analysis for ONT and Illumina data"
 authors:
   - family-names: "Farkas"
     given-names: "Carlos"
 repository-code: "https://github.com/cfarkas/oncotracer"
 url: "https://github.com/cfarkas/oncotracer"
-date-released: 2026-10-30
-version: "2.3.0"
+date-released: 2026-12-13
+version: "7.0.0"
 abstract: "OncoTracer is a native, auditable application for reproducible LP-WGS copy-number alteration analysis from ONT and Illumina data."
 keywords:
   - "LP-WGS"

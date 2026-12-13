@@ -1001,7 +1001,7 @@ def plot_log2_ratio_profiles(
                 )
                 sub_bins = sub_bins[sub_bins["chrom"].isin(sample_offsets)].copy()
                 sub_bins["x"] = sub_bins.apply(
-                    lambda r: sample_offsets[r["chrom"]] + int((int(r["start"]) + int(r["end"])) / 2),
+                    lambda r, offsets=sample_offsets: offsets[r["chrom"]] + int((int(r["start"]) + int(r["end"])) / 2),
                     axis=1,
                 )
 
@@ -1496,7 +1496,6 @@ def plot_frequency_gene_panels(
     height=7.2,
 ):
     sample_order = list(sample_order)
-    n_samples = max(len(sample_order), 1)
     chroms = [c for c in ordered_chroms if c in chrom_sizes]
 
     # Use only chromosomes with cytoband sizes and events-compatible order.

@@ -110,7 +110,6 @@ def project_plan(args):
         raise OncoTracerError('Choose dedicated physical project/cache directories')
     if project==cache or project in cache.parents or cache in project.parents:
         raise OncoTracerError('Use separate project and shared cache directories')
-    outdir = project/'results'
     for sample in samples:
         for path in (*sample.fastq_1,*sample.fastq_2,sample.fastq_dir,sample.library,sample.pod5,sample.modbam):
             if path is None:continue

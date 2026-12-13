@@ -64,7 +64,7 @@ from .runtime import (
     utc_now,
 )
 
-DEFAULT_IMAGE = "carlosfarkas/oncotracer:6.3.1"
+DEFAULT_IMAGE = "carlosfarkas/oncotracer:7.0.0"
 CONFIG_SCHEMA = "oncotracer-install-config-v1"
 
 
@@ -178,7 +178,7 @@ def _install_conda(
 
 
 def _install_container(args: argparse.Namespace, *, backend: str, save: bool = True) -> dict[str, object]:
-    from .container_runtime import image_reference, user_arguments
+    from .container_runtime import image_reference
     docker = shutil.which(backend) or (backend if args.dry_run else require_command(backend))
     image = image_reference(args.image, backend)
     _run([docker, "info"], dry_run=args.dry_run)
@@ -1642,7 +1642,7 @@ def _command_doctor(args: argparse.Namespace) -> int:
             checks["commands"] = core["probes"]
             success = bool(core["success"])
     elif backend in {"docker"}:
-        from .container_runtime import image_reference, user_arguments
+        from .container_runtime import image_reference
         docker = require_command(backend)
         image = image_reference(args.image or _load_install_config().get("image"), backend)
         result = _check_process(
@@ -1881,6 +1881,8 @@ def build_parser() -> argparse.ArgumentParser:
     add_system_command(subparsers)
     add_uninstall_command(subparsers)
     add_reference_command(subparsers)
+    from .compare_cna import add_command as add_comparison
+    add_comparison(subparsers)
 
     install = subparsers.add_parser("install", help="Prepare one execution backend")
     group = install.add_mutually_exclusive_group(required=True)
@@ -1974,6 +1976,7 @@ def _legacy_to_modern(values: list[str]) -> list[str]:
             "reports",
             "paper-report",
             "rescue-cna",
+            "compare-cna",
             "variants",
             "haplotype-evidence",
             "check",

@@ -797,7 +797,7 @@ def run_variants(request: VariantRequest, bams: Mapping[str, Path], reference, o
                         validate_vcf(final, expected_samples=accepted_samples)
                         assessments, assessment_files = {}, []
                         if sample_request.ffperase != 'off' or sample_request.varlociraptor != 'off':
-                            def assess_run(label, argv, **kwargs):
+                            def assess_run(label, argv, *, scratch=scratch, caller=caller, **kwargs):
                                 with (scratch/f'{label}.stderr.log').open('a') as err:
                                     runner.run(f'variant-{sample}-{caller}-{label}',argv,env=env,stderr=err,**kwargs)
                             from .variant_filters import evidence_identity

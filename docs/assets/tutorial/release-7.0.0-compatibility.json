@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "description": "Reconstruct the recorded tutorial sources before the 7.0.0 release.",
+  "recorded_commit": "4e3541d41db7ba95bc73eb3b61d5eb3bf1037610",
+  "files": {
+    "docs/assets/setup-demo/index.html": {
+      "recorded_sha256": "fb3c850efe0330e99949dcf0dd30aa1bb5cd04030a5792f96bd914894ce933ed",
+      "current_sha256": "15ece39e07bb349273debd998545d8bb2ffb179015ac8e6e529037861a55dd2b",
+      "changes": [
+        {
+          "start": 87473,
+          "end": 87500,
+          "current": "const demoVersion='7.0.0';\n",
+          "recorded": "const demoVersion='6.3.1';\n"
+        }
+      ]
+    },
+    "oncotracer_cli/cli.py": {
+      "recorded_sha256": "0a6e1c48430600452a9ae2f3d1573a7220e84679750d9e1e6aaa201d492dec24",
+      "current_sha256": "5598a80686f1e66af190cf299db55d9d82f5ab7fe785786db5305a6a7d4a2537",
+      "changes": [
+        {
+          "start": 1667,
+          "end": 1715,
+          "current": "DEFAULT_IMAGE = \"carlosfarkas/oncotracer:7.0.0\"\n",
+          "recorded": "DEFAULT_IMAGE = \"carlosfarkas/oncotracer:6.3.1\"\n"
+        },
+        {
+          "start": 5418,
+          "end": 5469,
+          "current": "    from .container_runtime import image_reference\n",
+          "recorded": "    from .container_runtime import image_reference, user_arguments\n"
+        },
+        {
+          "start": 67117,
+          "end": 67172,
+          "current": "        from .container_runtime import image_reference\n",
+          "recorded": "        from .container_runtime import image_reference, user_arguments\n"
+        },
+        {
+          "start": 77780,
+          "end": 77870,
+          "current": "    from .compare_cna import add_command as add_comparison\n    add_comparison(subparsers)\n",
+          "recorded": ""
+        },
+        {
+          "start": 82104,
+          "end": 82131,
+          "current": "            \"compare-cna\",\n",
+          "recorded": ""
+        }
+      ]
+    }
+  }
+}

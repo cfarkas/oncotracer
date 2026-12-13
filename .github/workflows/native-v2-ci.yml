@@ -103,7 +103,7 @@ jobs:
             tests/test_nextflow_runtime.py \
             tests/test_native_engine.py \
             tests/test_sample_parallelism.py \
-            tests/test_terminal_progress.py tests/test_cna_quality.py tests/test_broad_cna.py tests/test_cna_sensitivity.py \
+            tests/test_terminal_progress.py tests/test_cna_quality.py tests/test_broad_cna.py tests/test_compare_cna.py tests/test_cna_sensitivity.py \
             tests/test_sample_resource_web.py tests/test_gpu_resources.py tests/test_haplotype_evidence.py tests/test_variant_postcalling.py \
             tests/test_quilt2_recovery.py tests/test_dynamic_resources.py tests/test_scheduler_recovery.py tests/test_glimpse_task_resources.py tests/test_quilt_parallel.py \
             tests/test_native_variants.py tests/test_variant_artifact_names.py \
@@ -213,7 +213,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/outside-checkout"
           cp dist/oncotracer "$RUNNER_TEMP/outside-checkout/oncotracer"
           cd "$RUNNER_TEMP/outside-checkout"
-          ./oncotracer --version | grep -F 'OncoTracer 6.3.1'
+          ./oncotracer --version | grep -F 'OncoTracer 7.0.0'
           ./oncotracer --help | grep -F 'Native LP-WGS CNA and variant analysis.'
           ONCOTRACER_TEST_EXECUTABLE="$RUNNER_TEMP/outside-checkout/oncotracer" \
             python3 "$GITHUB_WORKSPACE/tests/test_setup.py" \
@@ -292,7 +292,7 @@ jobs:
           python3 -m pip install 'poetry>=2,<3'
           poetry check --lock
           poetry install --no-interaction
-          poetry run oncotracer --version | grep -F 'OncoTracer 6.3.1'
+          poetry run oncotracer --version | grep -F 'OncoTracer 7.0.0'
       - name: Verify GPU controls in Firefox without starting analysis
         timeout-minutes: 15
         run: |
@@ -627,7 +627,7 @@ jobs:
             "$RUNNER_TEMP/docker-installed-doctor.json"
       - name: Verify image provenance, eight environments, ONT callers, and bundled Nextflow
         run: |
-          docker run --rm oncotracer:v2-ci --version | grep -F 'OncoTracer 6.3.1'
+          docker run --rm oncotracer:v2-ci --version | grep -F 'OncoTracer 7.0.0'
           docker run --rm oncotracer:v2-ci provenance --json \
             | tee "$RUNNER_TEMP/docker-provenance.json"
           jq -e \

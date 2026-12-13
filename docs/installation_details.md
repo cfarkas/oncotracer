@@ -132,7 +132,7 @@ Separating the environments avoids incompatible R and compiled-library constrain
 
 ```bash
 oncotracer install --conda \
-  --prefix /srv/oncotracer/6.3.1/envs
+  --prefix /srv/oncotracer/7.0.0/envs
 
 oncotracer doctor --backend conda
 ```
@@ -177,7 +177,7 @@ oncotracer install --docker
 oncotracer doctor --backend docker
 ```
 
-The default installer pulls `carlosfarkas/oncotracer:6.3.1`, validates its tools and saves the image reference. It does not install Docker, alter daemon settings, or request administrator privileges silently.
+The default installer pulls `carlosfarkas/oncotracer:7.0.0`, validates its tools and saves the image reference. It does not install Docker, alter daemon settings, or request administrator privileges silently.
 
 Run an analysis with:
 
@@ -191,7 +191,7 @@ All paths in the YAML should be absolute. OncoTracer derives the required projec
 To choose a specific image, pass its tag or digest to the installer. The later commands reuse the saved image:
 
 ```bash
-oncotracer install --docker --image carlosfarkas/oncotracer:6.3.1
+oncotracer install --docker --image carlosfarkas/oncotracer:7.0.0
 oncotracer doctor --backend docker
 oncotracer run --backend docker \
   --config /absolute/path/project/config/run.yml
@@ -216,7 +216,7 @@ Choose a shared SIF path when needed:
 
 ```bash
 oncotracer install --singularity \
-  --sif /srv/oncotracer/images/oncotracer-6.3.1.sif
+  --sif /srv/oncotracer/images/oncotracer-7.0.0.sif
 
 oncotracer run --backend singularity \
   --config /absolute/path/project/config/illumina.auto.yml

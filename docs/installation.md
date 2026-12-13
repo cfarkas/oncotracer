@@ -1,6 +1,6 @@
 # Install OncoTracer
 
-OncoTracer 6.3.1 runs on 64-bit Linux (x86-64) with Python 3.10–3.13. Install the Python command on the host. Docker supplies the analysis programs.
+OncoTracer 7.0.0 runs on 64-bit Linux (x86-64) with Python 3.10–3.13. Install the Python command on the host. Docker supplies the analysis programs.
 
 ## Requirements
 
@@ -9,16 +9,16 @@ OncoTracer 6.3.1 runs on 64-bit Linux (x86-64) with Python 3.10–3.13. Install 
 - For a small copy-number analysis, plan for 16 GiB of available memory for Illumina or 24 GiB for Nanopore. A full Illumina analysis budgets at least 32 GiB per simultaneous sample. Large datasets and raw-signal processing need more memory.
 - The first run downloads the image and references. Later runs can reuse the same cache. For GPU processing, configure [NVIDIA container support](gpu.md).
 
-## Install version 6.3.1
+## Install version 7.0.0
 
 ```bash
 python3 -m venv oncotracer-env
 source oncotracer-env/bin/activate
-python -m pip install "https://github.com/cfarkas/oncotracer/releases/download/v6.3.1/oncotracer-6.3.1-py3-none-any.whl"
+python -m pip install "https://github.com/cfarkas/oncotracer/releases/download/v7.0.0/oncotracer-7.0.0-py3-none-any.whl"
 oncotracer --version
 ```
 
-The last command should report `6.3.1`. No Git checkout is needed. The wheel above selects the documented release. A plain `pip install oncotracer` uses the separate PyPI release. Activate the same environment when you open a new terminal.
+The last command should report `7.0.0`. No Git checkout is needed. The wheel above selects the documented release. A plain `pip install oncotracer` uses the separate PyPI release. Activate the same environment when you open a new terminal.
 
 ## Open the browser setup
 
@@ -53,7 +53,7 @@ See [other installation options](installation_details.md) for Apptainer on a com
 In the Python environment where you installed OncoTracer, run:
 
 ```bash
-python -m pip install --upgrade "https://github.com/cfarkas/oncotracer/releases/download/v6.3.1/oncotracer-6.3.1-py3-none-any.whl"
+python -m pip install --upgrade "https://github.com/cfarkas/oncotracer/releases/download/v7.0.0/oncotracer-7.0.0-py3-none-any.whl"
 oncotracer --version
 ```
 

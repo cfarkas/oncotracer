@@ -210,8 +210,8 @@ or digest. A bare `install --docker` selects the current default image.
 
 ```bash
 docker info
-oncotracer install --docker --image carlosfarkas/oncotracer:6.3.1
-oncotracer doctor --backend docker --image carlosfarkas/oncotracer:6.3.1
+oncotracer install --docker --image carlosfarkas/oncotracer:7.0.0
+oncotracer doctor --backend docker --image carlosfarkas/oncotracer:7.0.0
 ```
 
 If an older launcher accepts intermediate outputs but then reports a different

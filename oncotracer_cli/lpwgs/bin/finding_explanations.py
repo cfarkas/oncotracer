@@ -289,7 +289,7 @@ def run(a,c):
         if not match or match[1] not in score_map or match[1] in seen:raise ValueError('Unknown/duplicate model audit: '+str(path))
         model=score_map[match[1]];seen.add(match[1]);count=0
         target=output/(a.sample+'.'+match[1]+'.variant_relevance.tsv.gz');audit_outputs.append(target.name)
-        def explained():
+        def explained(path=path, model=model, match=match):
             nonlocal count
             for row in rows(path):
                 count+=1

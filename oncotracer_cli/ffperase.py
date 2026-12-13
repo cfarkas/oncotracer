@@ -45,9 +45,9 @@ print('ONCOTRACER_FFPERASE_RUNTIME_READY '+json.dumps({'functional_probe':True,'
 
 def _runtime_environment():
     environment = dict(os.environ)
-    for key in ('PYTHONPATH', 'PYTHONHOME', 'PYTHONSTARTUP', 'PYTHONPYCACHEPREFIX',
+    for variable in ('PYTHONPATH', 'PYTHONHOME', 'PYTHONSTARTUP', 'PYTHONPYCACHEPREFIX',
                 'LD_PRELOAD', 'LD_LIBRARY_PATH', 'LD_LIBRARY_PATH_MCR'):
-        environment.pop(key, None)
+        environment.pop(variable, None)
     environment.update(PYTHONDONTWRITEBYTECODE='1', PYTHONNOUSERSITE='1',
                        OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='1')
     return environment
@@ -313,7 +313,7 @@ def assess(source, destination, *, detection, bam, reference, directory, run, to
         sub.mkdir()
         vcf, pileup = sub/'input.vcf',sub/'pileup.tsv'
         vcf.write_text(''.join(header)+''.join('\t'.join(f)+'\n' for f in selected))
-        def external(label, args):
+        def external(label, args, sub=sub):
             run(label,_command(detection,directory.parent,bam,ref,args),cwd=sub)
         external(f'ffperase-{kind}-pileup',[str(bin_dir/'annotate_w_pileup'),bam,ref,vcf,pileup,
                   '--mapq',str(min_mapping_quality),'--baseq',str(min_base_quality),'--depth','1','--snvs','true' if kind=='snvs' else 'false'])

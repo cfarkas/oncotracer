@@ -34,7 +34,7 @@ Use the path printed by setup. The command above uses Conda. For Docker, use:
 
 ```bash
 oncotracer run --backend docker --config "$PWD/my-study/config/run.yml" \
-  --image carlosfarkas/oncotracer:6.3.1
+  --image carlosfarkas/oncotracer:7.0.0
 ```
 
 ## Check progress and results

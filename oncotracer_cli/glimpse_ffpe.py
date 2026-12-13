@@ -435,7 +435,7 @@ def main(argv=None):
     parser.add_argument('--samtools', default='samtools')
     parser.add_argument('--gatk', default='gatk')
     args = parser.parse_args(argv)
-    source, original = Path(args.vcf), None
+    source = Path(args.vcf)
     if args.run_ffperase:
         from . import ffperase
         if not args.bam or not args.reference:

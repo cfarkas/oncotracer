@@ -9,7 +9,7 @@ oncotracer --version
 oncotracer provenance --json
 ```
 
-For an analysis run with the release documented here, cite Carlos Farkas, *OncoTracer*, version 6.3.1 (2026), and link to the [software release](https://github.com/cfarkas/oncotracer/releases/tag/v6.3.1). For a different version, cite the release or commit that produced your results.
+For an analysis run with the release documented here, cite Carlos Farkas, *OncoTracer*, version 7.0.0 (2026), and link to the [software release](https://github.com/cfarkas/oncotracer/releases/tag/v7.0.0). For a different version, cite the release or commit that produced your results.
 
 Report the sequencing platform, specimen preservation, reference genome, caller, copy-number bin size and any optional analyses. For variants, state whether you used a matched normal. For methylation, identify the modified-base caller and classifier. Use the recorded tool versions and [run summary](outputs.md).
 

@@ -11,7 +11,7 @@ You need **Linux x86-64, Python 3.10–3.13 and [Docker Engine](https://docs.doc
 ```bash
 python3 -m venv oncotracer-env
 source oncotracer-env/bin/activate
-python -m pip install "https://github.com/cfarkas/oncotracer/releases/download/v6.3.1/oncotracer-6.3.1-py3-none-any.whl"
+python -m pip install "https://github.com/cfarkas/oncotracer/releases/download/v7.0.0/oncotracer-7.0.0-py3-none-any.whl"
 ```
 
 Use this wheel; `pip install oncotracer` follows the separate PyPI release.
@@ -61,7 +61,7 @@ oncotracer launch --samples ffpe.csv --project ffpe-run --specimen ffpe --accept
 
 Review [FFPErase terms](https://github.com/papaemmelab/nf-ffperase/blob/b0dd56cbd0a939896a966b9ce30c4d719b158170/LICENSE) before accepting. CNS classification similarly requires `--accept-sturgeon-license` after reviewing the [Sturgeon license](https://github.com/UMCUGenetics/sturgeon/blob/main/LICENSE). Its software and model are prepared privately. MARLIN and the permitted caller runtimes are supplied by Docker. Rockfish is the default; `--methylation-caller modkit` reuses modified-base BAMs. Compatible raw signal remains necessary for Rockfish.
 
-Version 6 retains ichorCNA fallback, Broad profiles and coarse rescues. See [release details](docs/releases/6.3.1.md) and [CNA evidence](docs/cna_evidence_assessment.md). GPU methylation also requires the [NVIDIA container setup](docs/gpu.md).
+Version 7 adds `oncotracer compare-cna` for projects with at least five comparable normal controls. It checks broad changes in read depth that can be missed by segmentation. See [release details](docs/releases/7.0.0.md) and [CNA evidence](docs/cna_evidence_assessment.md). GPU methylation also requires the [NVIDIA container setup](docs/gpu.md).
 
 ## Run a saved project
 
@@ -69,7 +69,7 @@ Version 6 retains ichorCNA fallback, Broad profiles and coarse rescues. See [rel
 oncotracer run --config /path/to/project/config/run.yml --backend docker
 ```
 
-Keep the recorded version for existing v5 results; use a new output directory for v6 validation. Conda remains supported through `oncotracer install --conda` and `oncotracer --interactive --backend conda`.
+Keep the recorded version for earlier results. Use a new directory for v7 comparisons. Conda remains supported through `oncotracer install --conda` and `oncotracer --interactive --backend conda`.
 
 ## Set up your analysis
 
