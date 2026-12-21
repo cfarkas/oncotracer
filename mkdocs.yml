@@ -12,6 +12,7 @@ extra_css:
 
 extra_javascript:
   - javascripts/quickstart-video.js
+  - javascripts/mixture.js
 
 theme:
   name: material

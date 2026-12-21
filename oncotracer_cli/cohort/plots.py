@@ -148,6 +148,12 @@ def fractions(table, dest):
             save(fig, dest, f"blood_comparison_{page}")
 
 
+FACTOR_TITLE = {
+    "Observed": "Measured = site minus flanks",
+    "Residual": "Residual = measured minus expected",
+}
+
+
 def factor_plots(table, tests, dest):
     for number, (study, block) in enumerate(tests.groupby("study", sort=False), 1):
         pair = block.iloc[0]
@@ -194,10 +200,10 @@ def factor_plots(table, tests, dest):
                     [(n - 1) / 2, (len(order) + n - 1) / 2],
                     [f"{pair['first']} ({n})", f"{pair['second']} ({len(order)-n})"],
                 )
-                ax.set_title(var + " site minus flank", weight="bold")
+                ax.set_title(FACTOR_TITLE[var], weight="bold")
             fig.suptitle(study, weight="bold")
             fig.colorbar(
-                image, ax=axes, shrink=0.65, label="Centered difference (percentage points)"
+                image, ax=axes, shrink=0.65, label="Difference from row mean (pp)"
             )
             save(fig, dest, f"factor_heatmap_{number}_{page}")
         for page, start in enumerate(range(0, len(common), 12), 1):
@@ -235,7 +241,7 @@ def factor_plots(table, tests, dest):
             ax.set(
                 xticks=np.arange(len(chosen)),
                 xticklabels=chosen.factor,
-                ylabel="Residual (percentage points)",
+                ylabel="Measured minus expected (pp)",
             )
             ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(1, 1), title=study)
             save(fig, dest, f"factor_violins_{number}_{page}")

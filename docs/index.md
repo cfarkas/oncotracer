@@ -25,7 +25,7 @@ OncoTracer uses low-pass whole-genome sequencing to find stretches of DNA that h
 **Study results** · [Model benchmarks and confusion matrices](benchmarks/models/index.md) · [Leukemia and control predictions](benchmarks/models/clinical.md)
 
 [Nanopore cell types](cohort.md) estimates DNA fractions in blood, marrow and brain. In blood and marrow, it also compares methylation at transcription factor binding regions between two groups.
-[Prepare a BAM](cohort.md#make-a-modified-bam) · [Get CpG counts](cohort.md#make-cpg-counts) · [Run the analysis](cohort.md#run-the-analysis)
+[Prepare a BAM](cohort.md#make-a-modified-bam) · [Get CpG counts](cohort.md#make-cpg-counts) · [Run the analysis](cohort.md#run-the-analysis) · [Interpret the results](cohort.md#measured-expected-and-residual)
 
 ## Run your first sample
 

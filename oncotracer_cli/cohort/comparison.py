@@ -5,7 +5,7 @@ import pandas as pd
 from matplotlib import pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
-from .plots import save, stars, DIVERGE, PALETTE
+from .plots import save, stars, DIVERGE, PALETTE, FACTOR_TITLE
 
 UNSPECIFIED = ("mixed", "unknown", "unspecified")
 
@@ -90,7 +90,7 @@ def heatmaps(data, sig, meta, cohorts, color, dest, page):
         )
         ax.set_xticks([])
         ax.tick_params(length=0)
-        ax.set_title(var + " site minus flank", weight="bold", loc="left", pad=29)
+        ax.set_title(FACTOR_TITLE[var], weight="bold", loc="left", pad=29)
         track = ax.inset_axes([0, 1.0, 1, min(0.04, 0.38 / len(sig))])
         track.imshow(stripe[None, :, :], aspect="auto", interpolation="nearest")
         track.set_axis_off()
@@ -110,7 +110,7 @@ def heatmaps(data, sig, meta, cohorts, color, dest, page):
         fontsize=8,
     )
     axes[1].set_xlabel(f"Adjusted tests in {cohorts[0]}")
-    fig.colorbar(image, ax=axes, shrink=0.7, label="Centered within study (percentage points)")
+    fig.colorbar(image, ax=axes, shrink=0.7, label="Difference from study row mean (pp)")
     save(fig, dest, f"cross_study_heatmap_{page}")
 
 
@@ -180,12 +180,12 @@ def violins(data, selected, cohorts, labels, color, dest, page):
         if i > 0:
             ax.tick_params(left=False)
             ax.spines["left"].set_color("#d0d8dd")
-    axes[0, 0].set_ylabel("Residual (percentage points)")
+    axes[0, 0].set_ylabel("Measured minus expected (pp)")
     axes[0, -1].legend(
         handles=keys, frameon=False, loc="upper left", bbox_to_anchor=(1, 1), fontsize=8
     )
     fig.suptitle(
-        "Residuals at factors significant in both comparisons in " + cohorts[0],
+        "Residuals at factors passing both tests in " + cohorts[0],
         size=11,
         weight="bold",
     )

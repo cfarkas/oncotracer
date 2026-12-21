@@ -90,3 +90,27 @@
   .md-typeset .ot-diagram strong { font-size: .7rem; }
   .md-typeset .ot-diagram p { font-size: .66rem; }
 }
+
+/* Cell mixture example. The measured contrast stays fixed. */
+.md-typeset .ot-mixture {
+  max-width: 34rem;
+  margin: 1.2em 0;
+  border-block: 1px solid var(--md-default-fg-color--lighter);
+  padding: 1em 0;
+  font-variant-numeric: tabular-nums;
+}
+.ot-mixture label { font-weight: 700; }
+.ot-mixture input { display: block; width: 100%; margin: .8rem 0 .2rem; accent-color: #007d79; }
+.ot-mixture .ot-mix-key, .ot-mixture [role=status] > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 1em;
+  padding-block: .2em;
+}
+.ot-mixture .ot-mix-bar { background: #b15d16; height: .45rem; margin: .15rem 0 .8rem; }
+.ot-mixture .ot-mix-bar div { background: #007d79; width: 50%; height: 100%; }
+.ot-mixture [role=status] > div:first-child b { color: #643c87; }
+.ot-mixture [role=status] > div:nth-child(2) b { color: #00736f; }
+.ot-mixture [role=status] > div:nth-child(3) { border-top: 1px solid var(--md-default-fg-color--lighter); }
+.md-typeset .ot-mixture p { margin: .55em 0 0; }

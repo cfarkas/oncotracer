@@ -16,13 +16,13 @@ Site minus flanks
 
 **Group comparison**
 ![Illustrative residuals for two groups, A and B](assets/cell-types/groups.svg)
-Residual methylation
+Measured minus expected
 
 </div>
 
 Use `oncotracer cohort` to estimate the fraction of DNA from each reference cell type in human blood, bone marrow or brain tissue. The program runs locally on a CPU. The standard browser workflow is unchanged.
 
-For blood or marrow, compare methylation at transcription factor binding regions with nearby DNA. The upper track shows the measured pattern. The lower track shows what the cell mixture predicts. OncoTracer subtracts the predicted site–flank difference from the measured one and compares these **residuals** between groups. The plot illustrates two groups.
+In blood and marrow, the upper track shows what the reads measured at factor sites and in nearby DNA. The lower track shows what the estimated cell mixture predicts. Their site–flank differences can disagree. The **residual** is the difference left after subtracting the prediction. [Try a cell mixture](#measured-expected-and-residual).
 
 [Start with POD5](#make-a-modified-bam) · [Check a BAM](#check-a-modified-bam) · [Make CpG counts](#make-cpg-counts) · [Run the analysis](#run-the-analysis)
 
@@ -157,13 +157,50 @@ Look in `results/cohort/results/`. A failed rerun leaves the previous results in
 | `fractions.tsv` and `lineages.tsv` | The `fraction` column ranges from 0 to 1. Each reference panel sums to one per assessable library. Plot values are percentages. |
 | `embedding.tsv` and `region_overlap.tsv` | A descriptive t-SNE map and shared-region distances. At least six mutually comparable libraries and 100 shared regions and variation in both profiles per pair are needed. |
 | `cell_tests.tsv` | First group minus second in percentage points. The two-sided unpaired Student’s t-test compares participants, with raw P and adjusted q for the 17 blood states. Compare like specimens because this test does not adjust for material. |
-| `factor_profiles.tsv` | Measured and expected methylation in binding regions and flanks. The residual is the observed site–flank difference minus the expected site–flank difference. |
+| `factor_profiles.tsv` | Site and flank percentages, the difference measured in the reads, the difference predicted by the cell mixture and the [residual](#measured-expected-and-residual). |
 | `factor_coverage.tsv` and `factor_tests.tsv` | Eligible factors, effect sizes in percentage points, label assignments, two-sided P and adjusted q. Positive effects indicate higher values in the first group. |
 | `discovery_selection.tsv` and `cross_study_columns.tsv` | Selection statistics and the heatmap column order when using `--discovery`. |
 
 PDF and PNG plots accompany the tables. Blood bars show the mean of the encoder and Bayesian estimates (EB50). Black dots show nonnegative least squares (NNLS). The Tian and Zhou brain panels report 90% read-bootstrap intervals and simulation errors. A dot in the atlas heatmap flags an interval wider than 30 percentage points or a 90th-percentile error above 20 points in mixtures containing that state.
 
-The heatmaps show factors with q below 0.05 in either comparison. Violins show factors passing both. Heatmap values are centered by factor. With `--discovery`, centering is separate for each study and the selection and stars use the named study. Points from other cohorts are descriptive. Open symbols mark mixed or unknown material. The tables retain all eligible tests, including null results. The plots use one through four stars for q below 0.05, 0.01, 0.001 and 0.0001.
+The heatmaps show factors with q below 0.05 in either comparison. Violins show factors passing both. With `--discovery`, the named study determines which factors appear and which tests receive stars. Points from other cohorts are descriptive. Open symbols mark mixed or unknown material. The tables retain all eligible tests, including null results. The plots use one through four stars for q below 0.05, 0.01, 0.001 and 0.0001.
+
+## Measured, expected and residual
+
+Take one factor in one sample. Compare the percentage of modified CpGs in its binding regions with the percentage in nearby DNA (the flanks). Subtract the flank percentage each time. A difference between percentages is expressed in **percentage points (pp)**.
+
+| Value in `factor_profiles.tsv` | How to read it |
+| --- | --- |
+| **Measured** (`observed`) | The reads give `site_observed` minus `flank_observed`. A negative value means less modification at the sites than in the flanks. |
+| **Expected** (`expected`) | EB50 estimates the DNA share of each of 17 normal blood cell states. OncoTracer weights their reference patterns by those shares over the same covered regions. The prediction is `site_expected` minus `flank_expected`. |
+| **Residual** (`residual`) | Measured minus expected. Zero means the mixture predicts the measured difference exactly. A negative residual puts the measurement below the prediction. A positive one puts it above. |
+
+### Try a different cell mixture
+
+In this example the reads stay fixed. Two reference cell types have 60% and 80% modification at the sites and both have 75% in the flanks. Move the slider to change how much DNA each contributes.
+
+<div class="ot-mixture">
+  <label for="ot-share">DNA from cell type A</label>
+  <input id="ot-share" type="range" min="0" max="100" step="5" value="50" disabled>
+  <div class="ot-mix-key"><span id="ot-state-a">A · 50%</span><span id="ot-state-b">B · 50%</span></div>
+  <div class="ot-mix-bar" aria-hidden="true"><div></div></div>
+  <div role="status" aria-live="polite" aria-atomic="true">
+    <div><b>Measured in reads</b><span>65% − 75% = −10 pp</span></div>
+    <div><b>Expected from the mixture</b><span id="ot-expected">70% − 75% = −5 pp</span></div>
+    <div><b>Residual</b><span id="ot-residual">−10 − (−5) = −5 pp</span></div>
+    <p id="ot-meaning">The measured difference is 5 points below the prediction.</p>
+  </div>
+</div>
+
+At 75% type A the residual is zero. The sites still show 65% modification. The cell mixture now predicts the entire 10-point drop from flanks to sites.
+
+### Read the plots
+
+**Heatmaps** subtract the factor’s row mean before assigning colors. With `--discovery` the mean is calculated separately in each study. White means close to that mean. **Violin plots** use the original residuals. Their zero line means measured and expected agree.
+
+**Group tests** compare the first group with the second, separately for the measured differences and the residuals. For example, a residual effect of −2 pp means the first group averaged 2 points lower after accounting for the estimated cell mixture. The expected value supplies the baseline for this calculation.
+
+Each cell state contributes its estimated DNA share times its reference site–flank difference to the **expected** value. The residual belongs to the whole sample. A large contribution can reflect an abundant cell type, a strong reference pattern or both. These data alone cannot identify a cell of origin or a malignant clone.
 
 ## Limits of interpretation
 

@@ -4,7 +4,7 @@
 
 Analyze Illumina and Oxford Nanopore (ONT) copy-number changes, variants and ONT methylation. For research use.
 
-**[Nanopore cell types](https://cfarkas.github.io/oncotracer/cohort/)** estimates DNA fractions in blood, marrow and brain. Compare blood or marrow methylation after adjusting for cell composition. [Prepare a BAM](https://cfarkas.github.io/oncotracer/cohort/#make-a-modified-bam) · [CpG counts](https://cfarkas.github.io/oncotracer/cohort/#make-cpg-counts) · [Run](https://cfarkas.github.io/oncotracer/cohort/#run-the-analysis)
+**[Nanopore cell types](https://cfarkas.github.io/oncotracer/cohort/)** estimates DNA fractions in blood, marrow and brain. Compare blood or marrow methylation after adjusting for cell composition. [Prepare a BAM](https://cfarkas.github.io/oncotracer/cohort/#make-a-modified-bam) · [CpG counts](https://cfarkas.github.io/oncotracer/cohort/#make-cpg-counts) · [Run](https://cfarkas.github.io/oncotracer/cohort/#run-the-analysis) · [Measured, expected and residual](https://cfarkas.github.io/oncotracer/cohort/#measured-expected-and-residual)
 
 ## Quick start
 

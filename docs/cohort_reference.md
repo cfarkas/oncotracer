@@ -14,7 +14,7 @@ Tian (7) and Zhou (38)
 ![CpGs in the binding region and the two flanks](assets/cell-types/regions.svg)
 Blood and marrow
 
-**Residuals**
+**Measured − expected**
 ![Schematic residuals for participants in two groups](assets/cell-types/groups.svg)
 Within specimen type
 
@@ -44,7 +44,11 @@ Estimate DNA fractions in native human nanopore libraries from blood, bone marro
 
 Mapped primary alignments must have mapping quality and base quality of at least 20. We exclude secondary, supplementary, duplicate and quality-failed reads. For the cell panels, combined 5mC and 5hmC probability bytes totaling at least 204 count as modified. Totals of at most 49 count as canonical. For blood cell markers the whole CpG dyad must lie in the bin. For the factor analysis either modification byte must reach 205 or their sum must be at most 50 for a canonical call. Both marks contribute to the modified fraction. Ambiguous calls are omitted. The readout cannot attribute a change to one chemical mark.
 
-Each covered factor bin contributes equally. Its expected value is the dot product of its normal reference profile and the sample’s EB50 fractions. Subtract the mean flank value from the mean site value for both measured and expected profiles. The measured contrast minus the expected contrast is the residual, in percentage points.
+For each factor, take the mean percentage of modified CpGs across covered binding bins and subtract the mean across covered flanks. Each bin counts once. The reads give the **measured** difference.
+
+For the **expected** difference, calculate the same quantity for each normal reference state on the same bins. Multiply each difference by that state’s estimated DNA fraction and add the 17 contributions. This is equivalent to mixing the references in each bin first.
+
+The **residual** is measured minus expected, in percentage points. For example, a measured drop of 10 points and an expected drop of 5 points leave a residual of −5 points. [Change the cell mixture and see how this calculation works](cohort.md#measured-expected-and-residual).
 
 A factor needs at least 50 covered site bins and 50 flank bins in **every assessable blood library** in the manifest, including controls. This common coverage filter precedes group comparisons. Label permutations preserve the number in each group within each study and specimen type. For a stratum with group sizes `a` and `b`, the mean difference receives weight `a × b / (a + b)`. Only strata containing both groups enter the test.
 
