@@ -166,6 +166,36 @@ class CohortFiles(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "5mC"):
             list(counts.bam_calls(path, [100]))
 
+    def test_guide_exports_paired_modifications(self):
+        import runpy
+
+        docs = Path(__file__).resolve().parents[1] / "docs"
+        script = docs / "assets/cell-types/cpg_counts.py"
+        self.assertIn(hashlib.sha256(script.read_bytes()).hexdigest(), (docs / "cohort.md").read_text())
+        export = runpy.run_path(str(script))["export"]
+        output = self.root / "counts.parquet"
+        grid = counts.BASE + np.array([7, 10, 18])
+        # Both strands use the same forward C. Skip off-grid and uncertain calls.
+        calls = np.array([
+            counts.BASE + np.array([10, 7, 7, 7, 18, 19]),
+            [205, 1, 20, 204, 40, 220],
+            [2, 205, 30, 1, 11, 0],
+            [0, 1, 2, 3, 4, 5],
+        ])
+        with (
+            patch.object(reference, "resolve", return_value=None),
+            patch.object(reference, "load", return_value={"grid": grid, "lengths": [100]}),
+            patch.object(counts, "bam_calls", return_value=[calls]),
+        ):
+            self.assertEqual(export("reads.bam", output), 2)
+            with self.assertRaises(FileExistsError):
+                export("reads.bam", output)
+        self.assertEqual(pd.read_parquet(output).values.tolist(), [[1, 7, 2, 0, 1], [1, 10, 1, 1, 0]])
+        key, depth, modified = next(counts.table_calls(output))
+        self.assertEqual(key.tolist(), grid[:2].tolist())
+        self.assertEqual(depth.tolist(), [2, 1])
+        self.assertEqual(modified.tolist(), [1, 1])
+
     def test_all_inadequate_coverage_plots(self):
         from oncotracer_cli.cohort.plots import fractions
 

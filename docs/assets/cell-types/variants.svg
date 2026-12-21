@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 132" role="img" aria-labelledby="title info">
+<title id="title">Small variants</title>
+<desc id="info">Red bases mark an example substitution relative to the reference sequence above the line.</desc>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+<rect x="17" y="9" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="28.5" y="25" fill="#577081" font-size="16" font-weight="700">A</text>
+<rect x="42" y="9" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="53.5" y="25" fill="#577081" font-size="16" font-weight="700">C</text>
+<rect x="67" y="9" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="78.5" y="25" fill="#577081" font-size="16" font-weight="700">T</text>
+<rect x="92" y="9" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="103.5" y="25" fill="#577081" font-size="16" font-weight="700">C</text>
+<rect x="117" y="9" width="23" height="21" rx="1" fill="#506ca8" stroke="none" stroke-width="1"/>
+<text x="128.5" y="25" fill="white" font-size="16" font-weight="700">G</text>
+<rect x="142" y="9" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="153.5" y="25" fill="#577081" font-size="16" font-weight="700">T</text>
+<rect x="167" y="9" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="178.5" y="25" fill="#577081" font-size="16" font-weight="700">G</text>
+<rect x="192" y="9" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="203.5" y="25" fill="#577081" font-size="16" font-weight="700">A</text>
+<rect x="17" y="38" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="28.5" y="54" fill="#577081" font-size="16" font-weight="700">A</text>
+<rect x="42" y="38" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="53.5" y="54" fill="#577081" font-size="16" font-weight="700">C</text>
+<rect x="67" y="38" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="78.5" y="54" fill="#577081" font-size="16" font-weight="700">T</text>
+<rect x="92" y="38" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="103.5" y="54" fill="#577081" font-size="16" font-weight="700">C</text>
+<rect x="117" y="38" width="23" height="21" rx="1" fill="#c55242" stroke="none" stroke-width="1"/>
+<text x="128.5" y="54" fill="white" font-size="16" font-weight="700">A</text>
+<rect x="142" y="38" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="153.5" y="54" fill="#577081" font-size="16" font-weight="700">T</text>
+<rect x="167" y="38" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="178.5" y="54" fill="#577081" font-size="16" font-weight="700">G</text>
+<rect x="192" y="38" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="203.5" y="54" fill="#577081" font-size="16" font-weight="700">A</text>
+<rect x="17" y="61" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="28.5" y="77" fill="#577081" font-size="16" font-weight="700">A</text>
+<rect x="42" y="61" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="53.5" y="77" fill="#577081" font-size="16" font-weight="700">C</text>
+<rect x="67" y="61" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="78.5" y="77" fill="#577081" font-size="16" font-weight="700">T</text>
+<rect x="92" y="61" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="103.5" y="77" fill="#577081" font-size="16" font-weight="700">C</text>
+<rect x="117" y="61" width="23" height="21" rx="1" fill="#506ca8" stroke="none" stroke-width="1"/>
+<text x="128.5" y="77" fill="white" font-size="16" font-weight="700">G</text>
+<rect x="142" y="61" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="153.5" y="77" fill="#577081" font-size="16" font-weight="700">T</text>
+<rect x="167" y="61" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="178.5" y="77" fill="#577081" font-size="16" font-weight="700">G</text>
+<rect x="192" y="61" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="203.5" y="77" fill="#577081" font-size="16" font-weight="700">A</text>
+<rect x="17" y="84" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="28.5" y="100" fill="#577081" font-size="16" font-weight="700">A</text>
+<rect x="42" y="84" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="53.5" y="100" fill="#577081" font-size="16" font-weight="700">C</text>
+<rect x="67" y="84" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="78.5" y="100" fill="#577081" font-size="16" font-weight="700">T</text>
+<rect x="92" y="84" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="103.5" y="100" fill="#577081" font-size="16" font-weight="700">C</text>
+<rect x="117" y="84" width="23" height="21" rx="1" fill="#c55242" stroke="none" stroke-width="1"/>
+<text x="128.5" y="100" fill="white" font-size="16" font-weight="700">A</text>
+<rect x="142" y="84" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="153.5" y="100" fill="#577081" font-size="16" font-weight="700">T</text>
+<rect x="167" y="84" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="178.5" y="100" fill="#577081" font-size="16" font-weight="700">G</text>
+<rect x="192" y="84" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="203.5" y="100" fill="#577081" font-size="16" font-weight="700">A</text>
+<rect x="17" y="107" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="28.5" y="123" fill="#577081" font-size="16" font-weight="700">A</text>
+<rect x="42" y="107" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="53.5" y="123" fill="#577081" font-size="16" font-weight="700">C</text>
+<rect x="67" y="107" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="78.5" y="123" fill="#577081" font-size="16" font-weight="700">T</text>
+<rect x="92" y="107" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="103.5" y="123" fill="#577081" font-size="16" font-weight="700">C</text>
+<rect x="117" y="107" width="23" height="21" rx="1" fill="#c55242" stroke="none" stroke-width="1"/>
+<text x="128.5" y="123" fill="white" font-size="16" font-weight="700">A</text>
+<rect x="142" y="107" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="153.5" y="123" fill="#577081" font-size="16" font-weight="700">T</text>
+<rect x="167" y="107" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="178.5" y="123" fill="#577081" font-size="16" font-weight="700">G</text>
+<rect x="192" y="107" width="23" height="21" rx="1" fill="#edf2f4" stroke="none" stroke-width="1"/>
+<text x="203.5" y="123" fill="#577081" font-size="16" font-weight="700">A</text>
+<path d="M17 33H215" fill="none" stroke="#162736" stroke-width="1.4" />
+</g>
+</svg>

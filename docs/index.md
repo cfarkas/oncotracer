@@ -1,10 +1,31 @@
 # OncoTracer user guide
 
+<div class="ot-diagram" markdown="1">
+
+**Aligned reads**
+![DNA fragments align to the genome](assets/cell-types/reads.svg)
+Illumina or Nanopore
+
+**Copy number**
+![A depth profile with a gain and a loss](assets/cell-types/copies.svg)
+Chromosome segments
+
+**Small variants**
+![An aligned base differs from the reference](assets/cell-types/variants.svg)
+Changes in sequence
+
+**Cell types**
+![Cell methylation patterns contribute to one DNA mixture](assets/cell-types/fractions.svg)
+Nanopore methylation
+
+</div>
+
 OncoTracer uses low-pass whole-genome sequencing to find stretches of DNA that have gained or lost copies. It accepts Illumina or Oxford Nanopore reads. You can also call small variants and, with suitable Nanopore data, classify samples by DNA methylation. The software is for research use.
 
 **Study results** · [Model benchmarks and confusion matrices](benchmarks/models/index.md) · [Leukemia and control predictions](benchmarks/models/clinical.md)
 
-[Analyze a nanopore cohort](cohort.md) if you already have modified-base calls and want to estimate cell fractions or compare methylation at transcription factor binding regions.
+[Nanopore cell types](cohort.md) estimates DNA fractions in blood, marrow and brain. In blood and marrow, it also compares methylation at transcription factor binding regions between two groups.
+[Prepare a BAM](cohort.md#make-a-modified-bam) · [Get CpG counts](cohort.md#make-cpg-counts) · [Run the analysis](cohort.md#run-the-analysis)
 
 ## Run your first sample
 

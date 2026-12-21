@@ -2,6 +2,8 @@
 
 Use **MARLIN** for leukemia research in blood or bone marrow and **Sturgeon** for central nervous system tumors. Both compare a sample's methylation pattern with reference profiles. Sturgeon requires license acknowledgement.
 
+For cell fractions, see [Nanopore cell types](../cohort.md) and [BAM preparation](../cohort.md#make-a-modified-bam).
+
 The default caller, **Rockfish**, reads raw Nanopore signal. **Modkit** reuses methylation calls recorded in an alignment file. [Run from a sample table](../launch.md#ont-with-methylation) or follow the browser instructions below.
 
 For an existing Nanopore project, see [add methylation after a copy-number run](../post_ont_cpg.md).

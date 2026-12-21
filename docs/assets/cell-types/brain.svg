@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 132" role="img" aria-labelledby="title info">
+<title id="title">Brain references</title>
+<desc id="info">The Tian and Zhou atlases represent different levels of cell type detail.</desc>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+<path d="M52 58Q43 45 39 22M41 34L27 25 27 14M27 25L15 20M39 22L50 9" fill="none" stroke="#506ca8" stroke-width="3.3" />
+<path d="M54 56L63 41 65 26 84 13M65 26L61 12M63 41L77 37 90 28" fill="none" stroke="#506ca8" stroke-width="3.3" />
+<path d="M43 61L25 57 12 39M25 57L11 64M19 50L10 51" fill="none" stroke="#506ca8" stroke-width="3.3" />
+<path d="M50 64L33 80 17 78M33 80L29 95 15 110M29 95L31 117" fill="none" stroke="#506ca8" stroke-width="3.3" />
+<path d="M54 66L65 87 59 98 49 108M59 98L63 119M65 87L79 93 88 108" fill="none" stroke="#506ca8" stroke-width="3.3" />
+<path d="M63 61C94 67 96 40 119 53S148 73 163 65" fill="none" stroke="#506ca8" stroke-width="3.3" />
+<path d="M33 57Q50 59 48 36Q56 54 63 42Q58 60 80 61Q55 63 65 82Q55 68 44 79Q50 63 33 57Z" fill="#b3c6e6" stroke="#506ca8" stroke-width="2.2" />
+<circle cx="54.0" cy="61.0" r="7" fill="#506ca8" stroke="none" stroke-width="1"/>
+<circle cx="53.0" cy="58.0" r="2.3" fill="#d6e3f9" stroke="none" stroke-width="1"/>
+<g transform="translate(89 57) rotate(-21)">
+<rect x="-7" y="-4" width="14" height="8" rx="3.5" fill="#c1d5ee" stroke="#506ca8" stroke-width="1.2"/>
+</g>
+<g transform="translate(107 51) rotate(-8)">
+<rect x="-7" y="-4" width="14" height="8" rx="3.5" fill="#c1d5ee" stroke="#506ca8" stroke-width="1.2"/>
+</g>
+<g transform="translate(125 57) rotate(33)">
+<rect x="-7" y="-4" width="14" height="8" rx="3.5" fill="#c1d5ee" stroke="#506ca8" stroke-width="1.2"/>
+</g>
+<g transform="translate(142 66) rotate(12)">
+<rect x="-7" y="-4" width="14" height="8" rx="3.5" fill="#c1d5ee" stroke="#506ca8" stroke-width="1.2"/>
+</g>
+<g transform="translate(182 66) rotate(0)">
+<path d="M-3-7Q-11-16-4-22L0-37M-4-22L-13-31M-4-22L7-29 8-36" fill="none" stroke="#087f77" stroke-width="2" />
+<path d="M-2-10Q5-13 7-21L14-25M4-15L12-17M-9-17L-12-21" fill="none" stroke="#087f77" stroke-width="1.1" />
+</g>
+<g transform="translate(182 66) rotate(40)">
+<path d="M-3-7Q-11-16-4-22L0-39M-4-22L-13-31M-4-22L7-29 8-38" fill="none" stroke="#087f77" stroke-width="2" />
+<path d="M-2-10Q5-13 7-21L14-25M4-15L12-17M-9-17L-12-21" fill="none" stroke="#087f77" stroke-width="1.1" />
+</g>
+<g transform="translate(182 66) rotate(80)">
+<path d="M-3-7Q-11-16-4-22L0-40M-4-22L-13-31M-4-22L7-29 8-39" fill="none" stroke="#087f77" stroke-width="2" />
+<path d="M-2-10Q5-13 7-21L14-25M4-15L12-17M-9-17L-12-21" fill="none" stroke="#087f77" stroke-width="1.1" />
+</g>
+<g transform="translate(182 66) rotate(120)">
+<path d="M-3-7Q-11-16-4-22L0-36M-4-22L-13-31M-4-22L7-29 8-35" fill="none" stroke="#087f77" stroke-width="2" />
+<path d="M-2-10Q5-13 7-21L14-25M4-15L12-17M-9-17L-12-21" fill="none" stroke="#087f77" stroke-width="1.1" />
+</g>
+<g transform="translate(182 66) rotate(160)">
+<path d="M-3-7Q-11-16-4-22L0-37M-4-22L-13-31M-4-22L7-29 8-36" fill="none" stroke="#087f77" stroke-width="2" />
+<path d="M-2-10Q5-13 7-21L14-25M4-15L12-17M-9-17L-12-21" fill="none" stroke="#087f77" stroke-width="1.1" />
+</g>
+<g transform="translate(182 66) rotate(200)">
+<path d="M-3-7Q-11-16-4-22L0-45M-4-22L-13-31M-4-22L7-29 8-44" fill="none" stroke="#087f77" stroke-width="2" />
+<path d="M-2-10Q5-13 7-21L14-25M4-15L12-17M-9-17L-12-21" fill="none" stroke="#087f77" stroke-width="1.1" />
+</g>
+<g transform="translate(182 66) rotate(240)">
+<path d="M-3-7Q-11-16-4-22L0-34M-4-22L-13-31M-4-22L7-29 8-33" fill="none" stroke="#087f77" stroke-width="2" />
+<path d="M-2-10Q5-13 7-21L14-25M4-15L12-17M-9-17L-12-21" fill="none" stroke="#087f77" stroke-width="1.1" />
+</g>
+<g transform="translate(182 66) rotate(280)">
+<path d="M-3-7Q-11-16-4-22L0-35M-4-22L-13-31M-4-22L7-29 8-34" fill="none" stroke="#087f77" stroke-width="2" />
+<path d="M-2-10Q5-13 7-21L14-25M4-15L12-17M-9-17L-12-21" fill="none" stroke="#087f77" stroke-width="1.1" />
+</g>
+<g transform="translate(182 66) rotate(320)">
+<path d="M-3-7Q-11-16-4-22L0-36M-4-22L-13-31M-4-22L7-29 8-35" fill="none" stroke="#087f77" stroke-width="2" />
+<path d="M-2-10Q5-13 7-21L14-25M4-15L12-17M-9-17L-12-21" fill="none" stroke="#087f77" stroke-width="1.1" />
+</g>
+<path d="M159 66Q172 61 163 47Q176 56 183 44Q185 55 202 48Q191 61 203 73Q192 69 189 87Q183 76 167 86Q175 73 159 66Z" fill="#b0dfda" stroke="#087f77" stroke-width="1.6" />
+<circle cx="182.0" cy="66.0" r="7.5" fill="#087f77" stroke="none" stroke-width="1"/>
+<circle cx="180.0" cy="63.0" r="2" fill="#caeeeb" stroke="none" stroke-width="1"/>
+</g>
+</svg>

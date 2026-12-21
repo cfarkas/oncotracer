@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 132" role="img" aria-labelledby="title info">
+<title id="title">Two example groups</title>
+<desc id="info">Residuals are measured minus expected methylation. The dots illustrate individual samples in two groups.</desc>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+<path d="M33 8V106H213" fill="none" stroke="#162736" stroke-width="1.8" />
+<path d="M33 57H214" fill="none" stroke="#95a6b1" stroke-width="1.25" stroke-dasharray="4 4"/>
+<text x="20" y="62" fill="#577081" font-size="15" font-weight="600">0</text>
+<path d="M82 37c9 7 8 12 18 19s14 19 2 26S88 96 82 103c-7-7-9-14-20-21s-8-20 2-26 10-13 18-19Z" fill="#d8e1f4" stroke="#506ca8" stroke-width="1.2" />
+<circle cx="82.0" cy="96.0" r="2.8" fill="#506ca8" stroke="white" stroke-width="0.75"/>
+<circle cx="85.0" cy="83.0" r="2.8" fill="#506ca8" stroke="white" stroke-width="0.75"/>
+<circle cx="73.0" cy="80.0" r="2.8" fill="#506ca8" stroke="white" stroke-width="0.75"/>
+<circle cx="85.0" cy="76.0" r="2.8" fill="#506ca8" stroke="white" stroke-width="0.75"/>
+<circle cx="68.0" cy="70.0" r="2.8" fill="#506ca8" stroke="white" stroke-width="0.75"/>
+<circle cx="93.0" cy="64.0" r="2.8" fill="#506ca8" stroke="white" stroke-width="0.75"/>
+<circle cx="81.0" cy="61.0" r="2.8" fill="#506ca8" stroke="white" stroke-width="0.75"/>
+<circle cx="78.0" cy="54.0" r="2.8" fill="#506ca8" stroke="white" stroke-width="0.75"/>
+<circle cx="83.0" cy="46.0" r="2.8" fill="#506ca8" stroke="white" stroke-width="0.75"/>
+<path d="M63 70h38" fill="none" stroke="#162736" stroke-width="2.2" />
+<text x="82" y="125" fill="#506ca8" font-size="17" font-weight="600">A</text>
+<path d="M163 9c9 7 8 12 18 19s14 19 2 26S169 68 163 75c-7-7-9-14-20-21s-8-20 2-26 10-13 18-19Z" fill="#f6ddd6" stroke="#c55242" stroke-width="1.2" />
+<circle cx="163.0" cy="68.0" r="2.8" fill="#c55242" stroke="white" stroke-width="0.75"/>
+<circle cx="166.0" cy="55.0" r="2.8" fill="#c55242" stroke="white" stroke-width="0.75"/>
+<circle cx="154.0" cy="52.0" r="2.8" fill="#c55242" stroke="white" stroke-width="0.75"/>
+<circle cx="166.0" cy="48.0" r="2.8" fill="#c55242" stroke="white" stroke-width="0.75"/>
+<circle cx="149.0" cy="42.0" r="2.8" fill="#c55242" stroke="white" stroke-width="0.75"/>
+<circle cx="174.0" cy="36.0" r="2.8" fill="#c55242" stroke="white" stroke-width="0.75"/>
+<circle cx="162.0" cy="33.0" r="2.8" fill="#c55242" stroke="white" stroke-width="0.75"/>
+<circle cx="159.0" cy="26.0" r="2.8" fill="#c55242" stroke="white" stroke-width="0.75"/>
+<circle cx="164.0" cy="18.0" r="2.8" fill="#c55242" stroke="white" stroke-width="0.75"/>
+<path d="M144 42h38" fill="none" stroke="#162736" stroke-width="2.2" />
+<text x="163" y="125" fill="#c55242" font-size="17" font-weight="600">B</text>
+</g>
+</svg>

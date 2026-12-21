@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 132" role="img" aria-labelledby="title info">
+<title id="title">Site and flanking DNA</title>
+<desc id="info">Measured and expected modification are compared at a binding region and its flanks.</desc>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+<text x="39" y="23" fill="#577081" font-size="17" font-weight="600">Flank</text>
+<rect x="8" y="30" width="62" height="89" rx="0" fill="#edf1f3" stroke="none" stroke-width="1"/>
+<text x="116" y="23" fill="#087f77" font-size="17" font-weight="600">Site</text>
+<rect x="85" y="30" width="62" height="89" rx="0" fill="#d8f1ec" stroke="none" stroke-width="1"/>
+<text x="193" y="23" fill="#577081" font-size="17" font-weight="600">Flank</text>
+<rect x="162" y="30" width="62" height="89" rx="0" fill="#edf1f3" stroke="none" stroke-width="1"/>
+<path d="M8 61H224" fill="none" stroke="#6d418d" stroke-width="2" />
+<path d="M18 61v-10" fill="none" stroke="#6d418d" stroke-width="1.6" />
+<circle cx="18.0" cy="49.0" r="4.8" fill="#6d418d" stroke="#6d418d" stroke-width="1.65"/>
+<path d="M32 61v-10" fill="none" stroke="#6d418d" stroke-width="1.6" />
+<circle cx="32.0" cy="49.0" r="4.8" fill="#6d418d" stroke="#6d418d" stroke-width="1.65"/>
+<path d="M46 61v-10" fill="none" stroke="#6d418d" stroke-width="1.6" />
+<circle cx="46.0" cy="49.0" r="4.8" fill="#6d418d" stroke="#6d418d" stroke-width="1.65"/>
+<path d="M60 61v-10" fill="none" stroke="#6d418d" stroke-width="1.6" />
+<circle cx="60.0" cy="49.0" r="4.8" fill="white" stroke="#6d418d" stroke-width="1.65"/>
+<path d="M95 61v-10" fill="none" stroke="#6d418d" stroke-width="1.6" />
+<circle cx="95.0" cy="49.0" r="4.8" fill="white" stroke="#6d418d" stroke-width="1.65"/>
+<path d="M109 61v-10" fill="none" stroke="#6d418d" stroke-width="1.6" />
+<circle cx="109.0" cy="49.0" r="4.8" fill="white" stroke="#6d418d" stroke-width="1.65"/>
+<path d="M123 61v-10" fill="none" stroke="#6d418d" stroke-width="1.6" />
+<circle cx="123.0" cy="49.0" r="4.8" fill="#6d418d" stroke="#6d418d" stroke-width="1.65"/>
+<path d="M137 61v-10" fill="none" stroke="#6d418d" stroke-width="1.6" />
+<circle cx="137.0" cy="49.0" r="4.8" fill="white" stroke="#6d418d" stroke-width="1.65"/>
+<path d="M172 61v-10" fill="none" stroke="#6d418d" stroke-width="1.6" />
+<circle cx="172.0" cy="49.0" r="4.8" fill="white" stroke="#6d418d" stroke-width="1.65"/>
+<path d="M186 61v-10" fill="none" stroke="#6d418d" stroke-width="1.6" />
+<circle cx="186.0" cy="49.0" r="4.8" fill="#6d418d" stroke="#6d418d" stroke-width="1.65"/>
+<path d="M200 61v-10" fill="none" stroke="#6d418d" stroke-width="1.6" />
+<circle cx="200.0" cy="49.0" r="4.8" fill="#6d418d" stroke="#6d418d" stroke-width="1.65"/>
+<path d="M214 61v-10" fill="none" stroke="#6d418d" stroke-width="1.6" />
+<circle cx="214.0" cy="49.0" r="4.8" fill="#6d418d" stroke="#6d418d" stroke-width="1.65"/>
+<path d="M8 103H224" fill="none" stroke="#087f77" stroke-width="2" />
+<path d="M18 103v-10" fill="none" stroke="#087f77" stroke-width="1.6" />
+<circle cx="18.0" cy="91.0" r="4.8" fill="#087f77" stroke="#087f77" stroke-width="1.65"/>
+<path d="M32 103v-10" fill="none" stroke="#087f77" stroke-width="1.6" />
+<circle cx="32.0" cy="91.0" r="4.8" fill="#087f77" stroke="#087f77" stroke-width="1.65"/>
+<path d="M46 103v-10" fill="none" stroke="#087f77" stroke-width="1.6" />
+<circle cx="46.0" cy="91.0" r="4.8" fill="#087f77" stroke="#087f77" stroke-width="1.65"/>
+<path d="M60 103v-10" fill="none" stroke="#087f77" stroke-width="1.6" />
+<circle cx="60.0" cy="91.0" r="4.8" fill="white" stroke="#087f77" stroke-width="1.65"/>
+<path d="M95 103v-10" fill="none" stroke="#087f77" stroke-width="1.6" />
+<circle cx="95.0" cy="91.0" r="4.8" fill="white" stroke="#087f77" stroke-width="1.65"/>
+<path d="M109 103v-10" fill="none" stroke="#087f77" stroke-width="1.6" />
+<circle cx="109.0" cy="91.0" r="4.8" fill="#087f77" stroke="#087f77" stroke-width="1.65"/>
+<path d="M123 103v-10" fill="none" stroke="#087f77" stroke-width="1.6" />
+<circle cx="123.0" cy="91.0" r="4.8" fill="#087f77" stroke="#087f77" stroke-width="1.65"/>
+<path d="M137 103v-10" fill="none" stroke="#087f77" stroke-width="1.6" />
+<circle cx="137.0" cy="91.0" r="4.8" fill="white" stroke="#087f77" stroke-width="1.65"/>
+<path d="M172 103v-10" fill="none" stroke="#087f77" stroke-width="1.6" />
+<circle cx="172.0" cy="91.0" r="4.8" fill="white" stroke="#087f77" stroke-width="1.65"/>
+<path d="M186 103v-10" fill="none" stroke="#087f77" stroke-width="1.6" />
+<circle cx="186.0" cy="91.0" r="4.8" fill="#087f77" stroke="#087f77" stroke-width="1.65"/>
+<path d="M200 103v-10" fill="none" stroke="#087f77" stroke-width="1.6" />
+<circle cx="200.0" cy="91.0" r="4.8" fill="#087f77" stroke="#087f77" stroke-width="1.65"/>
+<path d="M214 103v-10" fill="none" stroke="#087f77" stroke-width="1.6" />
+<circle cx="214.0" cy="91.0" r="4.8" fill="#087f77" stroke="#087f77" stroke-width="1.65"/>
+</g>
+</svg>

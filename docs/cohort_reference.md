@@ -1,4 +1,26 @@
-# OncoTracer cohort reference v1
+# Nanopore cell types reference
+
+<div class="ot-diagram" markdown="1">
+
+**Blood and marrow**
+![Distinct reference profiles contribute to the estimated mixture](assets/cell-types/fractions.svg)
+17 cell states
+
+**Brain tissue**
+![A neuron and a branching glial cell illustrate two brain cell classes](assets/cell-types/brain.svg)
+Tian (7) and Zhou (38)
+
+**Site profiles**
+![CpGs in the binding region and the two flanks](assets/cell-types/regions.svg)
+Blood and marrow
+
+**Residuals**
+![Schematic residuals for participants in two groups](assets/cell-types/groups.svg)
+Within specimen type
+
+</div>
+
+[Run Nanopore cell types](cohort.md) · [Reference version 1 on Zenodo](https://doi.org/10.5281/zenodo.25469261)
 
 **File** `oncotracer-cohort-v1.npz`, 131,448,481 bytes.
 

@@ -2,7 +2,9 @@
 
 [![Release](https://img.shields.io/github/v/release/cfarkas/oncotracer)](https://github.com/cfarkas/oncotracer/releases) [![Documentation](https://img.shields.io/badge/docs-read%20the%20guide-blue)](https://cfarkas.github.io/oncotracer/) [![Tests](https://github.com/cfarkas/oncotracer/actions/workflows/native-v2-ci.yml/badge.svg)](https://github.com/cfarkas/oncotracer/actions/workflows/native-v2-ci.yml)
 
-Analyze Illumina and Oxford Nanopore (ONT) copy-number changes, variants and ONT methylation. Browser setup or a sample table prepares references and runs the tools in Docker. For research use.
+Analyze Illumina and Oxford Nanopore (ONT) copy-number changes, variants and ONT methylation. For research use.
+
+**[Nanopore cell types](https://cfarkas.github.io/oncotracer/cohort/)** estimates DNA fractions in blood, marrow and brain. Compare blood or marrow methylation after adjusting for cell composition. [Prepare a BAM](https://cfarkas.github.io/oncotracer/cohort/#make-a-modified-bam) · [CpG counts](https://cfarkas.github.io/oncotracer/cohort/#make-cpg-counts) · [Run](https://cfarkas.github.io/oncotracer/cohort/#run-the-analysis)
 
 ## Quick start
 
@@ -18,15 +20,13 @@ Use this wheel; `pip install oncotracer` follows the separate PyPI release.
 
 ### Interactive setup (recommended)
 
-Start the browser setup:
-
 ```bash
 oncotracer --interactive --backend docker
 ```
 
 Equivalent: `oncotracer interactive --backend docker`. Terminal questions: `oncotracer setup --terminal --backend docker`. Command help: `oncotracer help run`.
 
-Setup checks tools and image updates first. Review any installation plan and click **Install and verify**. Choose your platform, inputs and project folder, then review and select **Run analysis**. Keep the terminal open. [First run: your inputs and automatic setup](docs/first_run.md) · [SSH](docs/headless.md).
+Keep the terminal open. Review setup and click **Install and verify**. Choose your platform, inputs and project folder, then click **Run analysis**. [First run: your inputs and automatic setup](docs/first_run.md) · [SSH](docs/headless.md).
 
 For mixed ONT cohorts, select **CNA and methylation** and drag samples to **MARLIN**, **Sturgeon**, or **Skip methylation**. Both groups run together. [Guide](docs/first_run.md#4-choose-analyses-and-methylation-inputs).
 
@@ -48,7 +48,7 @@ Run fresh Illumina data:
 oncotracer launch --samples samples.csv --project my-run --specimen fresh
 ```
 
-The first run pulls the image and prepares verified references. Later runs reuse the cache. CPU and memory allocations are detected automatically; use `--dry-run` to inspect them without downloading or writing anything. Results go to `my-run/results`; the full configuration is saved in `my-run/config/run.yml`. Repeat the launch command to resume.
+OncoTracer caches the image and verified references. Preview CPU and memory with `--dry-run`. Find results in `my-run/results` and settings in `my-run/config/run.yml`. Repeat the command to resume.
 
 ### ONT and FFPE
 
@@ -92,7 +92,7 @@ Keep earlier results separate. For Conda, use `oncotracer install --conda` and `
 
 | Task | Guide |
 | --- | --- |
-| Estimate cell composition | [Nanopore cohorts](docs/cohort.md) · [8.0.0](docs/releases/8.0.0.md) |
+| Estimate cell composition | [Nanopore cell types](docs/cohort.md) · [8.0.0](docs/releases/8.0.0.md) |
 | Prepare your first sample table | [Launch a project](docs/launch.md) |
 | Try public Illumina and ONT data | [QuickStart 1](https://cfarkas.github.io/oncotracer/quick_start/) · [QuickStart 2](https://cfarkas.github.io/oncotracer/public_cohort/) |
 | Check hardware or reuse genome indexes | [Requirements](docs/installation.md#requirements) · [Prebuilt indexes](docs/reference_indexes.md) |
@@ -105,7 +105,7 @@ Runs record commands and checksums; released builds include `release-provenance.
 
 Commands from the **58-sample version 5 benchmark**. The linked YAMLs retain recorded settings with placeholder paths and identifiers. See [configuration instructions and input tables](examples/benchmark_v5/README.md) and [measured timings, resources and QC](docs/benchmarks/2026-11-23.md).
 
-Budgets are cohort-wide; reduce them for smaller machines. Memory settings are in each YAML. The benchmark additionally enforced Linux memory limits separately.
+Resource limits apply across samples. Adjust each YAML for your machine. The benchmark also enforced Linux memory limits.
 
 ### ONT — 21 samples
 

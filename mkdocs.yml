@@ -43,8 +43,8 @@ nav:
   - Home: index.md
   - User guide:
       - Install OncoTracer: installation.md
-      - Nanopore cohorts: cohort.md
-      - Cohort reference: cohort_reference.md
+      - Nanopore cell types: cohort.md
+      - Cell type reference: cohort_reference.md
       - Run your first sample: first_run.md
       - Input files and sample names: inputs.md
       - Run from a sample table: launch.md

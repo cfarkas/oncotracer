@@ -42,3 +42,51 @@
 .md-typeset .quickstart-play:focus-visible, .md-typeset .quickstart-options a:focus-visible { outline: 3px solid #d97706; outline-offset: 4px; }
 
 .md-typeset .quickstart-source-link { display: none; }
+
+/* Keep the reading order of the diagrams when the guide switches to two columns. */
+.md-typeset .ot-diagram {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem .7rem;
+  margin: 1rem 0 1.2rem;
+}
+.md-typeset .ot-diagram > p {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  color: #40566a;
+  font-size: .72rem;
+  line-height: 1.3;
+  text-align: center;
+}
+.md-typeset .ot-diagram strong {
+  font-size: .79rem;
+  color: #17202a;
+}
+.md-typeset .ot-diagram img {
+  display: block;
+  width: 94%;
+  margin: .42rem auto;
+}
+@media screen and (min-width: 52em) {
+  .md-typeset .ot-process p:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    right: -.95rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #17202a;
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+}
+@media screen and (max-width: 51.99em) {
+  .md-typeset .ot-diagram { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md-typeset .ot-diagram img { max-width: 12rem; }
+}
+@media screen and (max-width: 23em) {
+  .md-typeset .ot-diagram strong { font-size: .7rem; }
+  .md-typeset .ot-diagram p { font-size: .66rem; }
+}
