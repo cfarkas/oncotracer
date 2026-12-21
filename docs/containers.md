@@ -68,7 +68,7 @@ oncotracer install --conda \
 ### FASTQ to CNA and variants
 
 The current Linux x86-64 image is
-`carlosfarkas/oncotracer:7.0.0`. It includes the complete
+`carlosfarkas/oncotracer:8.0.0`. It includes the complete
 Illumina GLIMPSE2 workflow, FFPE repairs, ONT callers, MARLIN and Modkit
 runtimes. Licensed Sturgeon and Dorado resources are prepared privately. `oncotracer install --docker` selects this image by default.
 
@@ -97,7 +97,7 @@ Select a local image tag or immutable registry digest:
 ```bash
 oncotracer run \
   --backend docker \
-  --image carlosfarkas/oncotracer:7.0.0 \
+  --image carlosfarkas/oncotracer:8.0.0 \
   --config "$PWD/project/config/illumina.auto.yml"
 ```
 
@@ -150,7 +150,7 @@ Choose an explicit SIF location:
 
 ```bash
 oncotracer install --singularity \
-  --sif "/large/storage/containers/oncotracer-7.0.0.sif"
+  --sif "/large/storage/containers/oncotracer-8.0.0.sif"
 ```
 
 Use Singularity or Apptainer for copy-number analysis. For integrated small variants use Docker or Conda.
@@ -160,7 +160,7 @@ Or override it for one run:
 ```bash
 oncotracer run \
   --backend singularity \
-  --sif "/large/storage/containers/oncotracer-7.0.0.sif" \
+  --sif "/large/storage/containers/oncotracer-8.0.0.sif" \
   --config "$PWD/project/config/illumina.auto.yml"
 ```
 
@@ -187,11 +187,11 @@ oncotracer doctor --backend docker
 Record the image used for an analysis:
 
 ```bash
-docker run --rm carlosfarkas/oncotracer:7.0.0 provenance --json
+docker run --rm carlosfarkas/oncotracer:8.0.0 provenance --json
 oncotracer doctor --backend docker \
-  --image carlosfarkas/oncotracer:7.0.0
+  --image carlosfarkas/oncotracer:8.0.0
 docker image inspect --format '{{json .RepoDigests}}' \
-  carlosfarkas/oncotracer:7.0.0
+  carlosfarkas/oncotracer:8.0.0
 ```
 
 Record the digest you used with the study. `doctor` here checks core tools;

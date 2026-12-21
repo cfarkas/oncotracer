@@ -116,7 +116,7 @@ Choose **Docker** and the release image in setup. Use the same image to run the 
 ```bash
 oncotracer setup --project "$PWD/docker-study" --mode illumina \
   --input-folder /data/illumina --backend docker \
-  --image carlosfarkas/oncotracer:7.0.0 \
+  --image carlosfarkas/oncotracer:8.0.0 \
   --variants --variant-specimen-type fresh --variant-callers mutect2,bcftools
 ```
 
@@ -125,7 +125,7 @@ oncotracer setup --project "$PWD/docker-study" --mode illumina \
 ```bash
 oncotracer setup --non-interactive --project "$PWD/docker-study" \
   --mode illumina --analysis cna --backend docker --threads 4 \
-  --image carlosfarkas/oncotracer:7.0.0 \
+  --image carlosfarkas/oncotracer:8.0.0 \
   --sample-name TUMOR01 --status tumor \
   --fastq-1 /data/illumina/TUMOR01_R1.fastq.gz \
   --fastq-2 /data/illumina/TUMOR01_R2.fastq.gz \
@@ -134,7 +134,7 @@ oncotracer setup --non-interactive --project "$PWD/docker-study" \
   --variant-ffperase off --variant-varlociraptor off --variant-annovar auto
 oncotracer check --config "$PWD/docker-study/config/run.yml"
 oncotracer run --backend docker \
-  --image carlosfarkas/oncotracer:7.0.0 \
+  --image carlosfarkas/oncotracer:8.0.0 \
   --config "$PWD/docker-study/config/run.yml"
 ```
 

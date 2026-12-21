@@ -190,7 +190,7 @@ REQUIRED_TEXT = {
     ),
     "docs/containers.md": (
         "All backends use the same native stage graph",
-        "carlosfarkas/oncotracer:7.0.0",
+        "carlosfarkas/oncotracer:8.0.0",
         "The five core Conda groups are",
         "`variants` and `ffperase` environments",
         "core",
@@ -231,7 +231,7 @@ REQUIRED_TEXT = {
         "all three HCC1143 libraries",
         "six checksum-validated FASTQs",
         "same exact current",
-        "oncotracer-v7.0.0-parity-audit.tar.gz",
+        "oncotracer-v8.0.0-parity-audit.tar.gz",
         "SHA256SUMS",
     ),
     "docs/citation_research_use.md": (

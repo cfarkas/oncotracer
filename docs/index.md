@@ -4,6 +4,8 @@ OncoTracer uses low-pass whole-genome sequencing to find stretches of DNA that h
 
 **Study results** · [Model benchmarks and confusion matrices](benchmarks/models/index.md) · [Leukemia and control predictions](benchmarks/models/clinical.md)
 
+[Analyze a nanopore cohort](cohort.md) if you already have modified-base calls and want to estimate cell fractions or compare methylation at transcription factor binding regions.
+
 ## Run your first sample
 
 [Install OncoTracer](installation.md), then start the setup in a terminal:

@@ -34,7 +34,7 @@ ACTIVE = [
 
 class NativeDocumentationTests(unittest.TestCase):
     def before_release_3_0(self, relative, content):
-        for version in ("7.0.0", "6.3.1", "6.3.0"):
+        for version in ("8.0.0", "7.0.0", "6.3.1", "6.3.0"):
             mixed_release = json.loads((ROOT / f"docs/assets/tutorial/release-{version}-compatibility.json").read_text())
             transition = mixed_release["files"].get(relative)
             if transition:
@@ -889,7 +889,7 @@ class NativeDocumentationTests(unittest.TestCase):
             record_path = Path(directory) / "doctor.json"
             groups = ("core", "qdnaseq", "ichorcna", "classifier", "gistic", "variants")
             record = {
-                "schema": "oncotracer-doctor-v1", "oncotracer_version": "7.0.0",
+                "schema": "oncotracer-doctor-v1", "oncotracer_version": "8.0.0",
                 "backend": "conda", "nextflow_required": False, "success": True,
                 "source": {
                     "source_commit": "a" * 40, "source_sha256": "b" * 64,

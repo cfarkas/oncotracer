@@ -11,7 +11,7 @@ You need **Linux x86-64, Python 3.10–3.13 and [Docker Engine](https://docs.doc
 ```bash
 python3 -m venv oncotracer-env
 source oncotracer-env/bin/activate
-python -m pip install "https://github.com/cfarkas/oncotracer/releases/download/v7.0.0/oncotracer-7.0.0-py3-none-any.whl"
+python -m pip install "https://github.com/cfarkas/oncotracer/releases/download/v8.0.0/oncotracer-8.0.0-py3-none-any.whl"
 ```
 
 Use this wheel; `pip install oncotracer` follows the separate PyPI release.
@@ -92,6 +92,7 @@ Keep earlier results separate. For Conda, use `oncotracer install --conda` and `
 
 | Task | Guide |
 | --- | --- |
+| Estimate cell composition | [Nanopore cohorts](docs/cohort.md) · [8.0.0](docs/releases/8.0.0.md) |
 | Prepare your first sample table | [Launch a project](docs/launch.md) |
 | Try public Illumina and ONT data | [QuickStart 1](https://cfarkas.github.io/oncotracer/quick_start/) · [QuickStart 2](https://cfarkas.github.io/oncotracer/public_cohort/) |
 | Check hardware or reuse genome indexes | [Requirements](docs/installation.md#requirements) · [Prebuilt indexes](docs/reference_indexes.md) |

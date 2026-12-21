@@ -58,7 +58,7 @@ For Docker, use the image that includes the variant tools:
 
 ```bash
 oncotracer --interactive --backend docker --project "$PWD/my-study" \
-  --image carlosfarkas/oncotracer:7.0.0 --variants
+  --image carlosfarkas/oncotracer:8.0.0 --variants
 ```
 
 ### Terminal equivalents
@@ -72,7 +72,7 @@ oncotracer setup --terminal --project "$PWD/my-study" --backend conda --run
 
 ```bash
 oncotracer setup --terminal --project "$PWD/my-study" --backend docker \
-  --image carlosfarkas/oncotracer:7.0.0 --variants --run
+  --image carlosfarkas/oncotracer:8.0.0 --variants --run
 ```
 
 To record the same preservation in terminal setup, add `--variant-specimen-type fresh`

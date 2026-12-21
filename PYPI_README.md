@@ -2,6 +2,8 @@
 
 OncoTracer analyzes Illumina and Oxford Nanopore reads for DNA copy-number changes and optional small variants. Configure samples, choose Fresh or FFPE preservation, and review results through its browser interface. For research use.
 
+The optional [nanopore cohort workflow](https://cfarkas.github.io/oncotracer/cohort/) estimates cell composition and compares binding-region methylation. Install the cohort extra with the matching release. The reference is for noncommercial research.
+
 ## Install
 
 OncoTracer supports 64-bit Linux and Python 3.10–3.13. Install the command in your Python environment:

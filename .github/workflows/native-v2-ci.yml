@@ -85,7 +85,7 @@ jobs:
           python3 -m pip install --upgrade pip
           python3 -m pip install \
             pandas openpyxl numpy scipy scikit-learn matplotlib jinja2 \
-            requests reportlab pypdf pyyaml pysam
+            requests reportlab pypdf pyyaml pysam pyarrow
       - name: Parse Python, Bash, and native R sources
         run: |
           python3 -m compileall -q oncotracer_cli tests scripts bin
@@ -97,7 +97,7 @@ jobs:
           python3 -m unittest -v \
             tests/test_bootstrap.py \
             tests/test_launch.py tests/test_launch_ont_profile.py tests/test_sample_manifest.py tests/test_managed_resources.py tests/test_managed_parallel_downloads.py \
-            tests/test_native_cli.py \
+            tests/test_native_cli.py tests/test_cohort.py \
             tests/test_optional_cohort.py \
             tests/test_nextflow_gateway.py \
             tests/test_nextflow_runtime.py \
@@ -213,7 +213,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/outside-checkout"
           cp dist/oncotracer "$RUNNER_TEMP/outside-checkout/oncotracer"
           cd "$RUNNER_TEMP/outside-checkout"
-          ./oncotracer --version | grep -F 'OncoTracer 7.0.0'
+          ./oncotracer --version | grep -F 'OncoTracer 8.0.0'
           ./oncotracer --help | grep -F 'Native LP-WGS CNA and variant analysis.'
           ONCOTRACER_TEST_EXECUTABLE="$RUNNER_TEMP/outside-checkout/oncotracer" \
             python3 "$GITHUB_WORKSPACE/tests/test_setup.py" \
@@ -292,7 +292,7 @@ jobs:
           python3 -m pip install 'poetry>=2,<3'
           poetry check --lock
           poetry install --no-interaction
-          poetry run oncotracer --version | grep -F 'OncoTracer 7.0.0'
+          poetry run oncotracer --version | grep -F 'OncoTracer 8.0.0'
       - name: Verify GPU controls in Firefox without starting analysis
         timeout-minutes: 15
         run: |
@@ -627,7 +627,7 @@ jobs:
             "$RUNNER_TEMP/docker-installed-doctor.json"
       - name: Verify image provenance, eight environments, ONT callers, and bundled Nextflow
         run: |
-          docker run --rm oncotracer:v2-ci --version | grep -F 'OncoTracer 7.0.0'
+          docker run --rm oncotracer:v2-ci --version | grep -F 'OncoTracer 8.0.0'
           docker run --rm oncotracer:v2-ci provenance --json \
             | tee "$RUNNER_TEMP/docker-provenance.json"
           jq -e \

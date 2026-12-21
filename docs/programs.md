@@ -102,8 +102,8 @@ To record the exact tools in the release image:
 
 ```bash
 oncotracer doctor --backend docker \
-  --image carlosfarkas/oncotracer:7.0.0
-docker run --rm carlosfarkas/oncotracer:7.0.0 provenance --json
+  --image carlosfarkas/oncotracer:8.0.0
+docker run --rm carlosfarkas/oncotracer:8.0.0 provenance --json
 ```
 
 `doctor` covers the core CNA programs. Selected variant callers and resources

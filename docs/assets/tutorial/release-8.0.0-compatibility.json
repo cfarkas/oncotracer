@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "description": "Reconstruct the recorded tutorial sources before the 8.0.0 release.",
+  "recorded_commit": "d35a55ec9eadbca9738dacdde55ee9083a3f674b",
+  "files": {
+    "docs/assets/setup-demo/index.html": {
+      "recorded_sha256": "15ece39e07bb349273debd998545d8bb2ffb179015ac8e6e529037861a55dd2b",
+      "current_sha256": "44b87e7f9c8e0c0be0e5645177980ce219a1945dfd0516fe4c68bcc12021ec27",
+      "changes": [
+        {
+          "start": 87473,
+          "end": 87500,
+          "current": "const demoVersion='8.0.0';\n",
+          "recorded": "const demoVersion='7.0.0';\n"
+        }
+      ]
+    },
+    "oncotracer_cli/cli.py": {
+      "recorded_sha256": "5598a80686f1e66af190cf299db55d9d82f5ab7fe785786db5305a6a7d4a2537",
+      "current_sha256": "07ef9154f9fc5b02d7a33aa67b79b483fd9c3f218ebc620fa11e34c1444c0722",
+      "changes": [
+        {
+          "start": 1667,
+          "end": 1715,
+          "current": "DEFAULT_IMAGE = \"carlosfarkas/oncotracer:8.0.0\"\n",
+          "recorded": "DEFAULT_IMAGE = \"carlosfarkas/oncotracer:7.0.0\"\n"
+        },
+        {
+          "start": 77110,
+          "end": 77194,
+          "current": "    from .cohort import register as register_cohort\n    register_cohort(subparsers)\n",
+          "recorded": ""
+        },
+        {
+          "start": 82069,
+          "end": 82091,
+          "current": "            \"cohort\",\n",
+          "recorded": ""
+        }
+      ]
+    }
+  }
+}

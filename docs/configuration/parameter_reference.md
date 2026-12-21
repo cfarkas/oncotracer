@@ -28,7 +28,7 @@ Choose one command below. Conda/Poetry install the core CNA tools and verified s
 
 ```bash
 oncotracer install --conda
-oncotracer install --docker --image carlosfarkas/oncotracer:7.0.0
+oncotracer install --docker --image carlosfarkas/oncotracer:8.0.0
 oncotracer install --singularity
 ./oncotracer install --poetry
 ```

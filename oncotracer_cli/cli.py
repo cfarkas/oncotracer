@@ -64,7 +64,7 @@ from .runtime import (
     utc_now,
 )
 
-DEFAULT_IMAGE = "carlosfarkas/oncotracer:7.0.0"
+DEFAULT_IMAGE = "carlosfarkas/oncotracer:8.0.0"
 CONFIG_SCHEMA = "oncotracer-install-config-v1"
 
 
@@ -1865,6 +1865,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     subparsers = parser.add_subparsers(dest="command")
     add_setup_commands(subparsers)
+    from .cohort import register as register_cohort
+    register_cohort(subparsers)
     from .launch import add_command as add_launch_command
     add_launch_command(subparsers)
     from .rockfish_setup import add_command as add_rockfish_command
@@ -1971,6 +1973,7 @@ def _legacy_to_modern(values: list[str]) -> list[str]:
             "doctor",
             "provenance",
             "setup",
+            "cohort",
             "web",
             "results",
             "reports",
